@@ -1,0 +1,2070 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Huynh Duc Nha &amp; Nguyen Tien Hung — Official Engineering Author Portal | Amazon KDP</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --royal-navy: #142F4E;
+      --royal-navy-dark: #0B1D33;
+      --ocean-teal: #0F5C6E;
+      --warm-gold: #D97706;
+      --gold-light: #F59E0B;
+      --terracotta: #9A3412;
+    }
+    html {
+      scroll-behavior: smooth;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .font-editorial {
+      font-family: Georgia, Cambria, "Times New Roman", Times, serif;
+    }
+    .hero-blueprint {
+      background-color: #0B1D33;
+      background-image:
+        radial-gradient(circle at 18% 22%, rgba(15, 92, 110, 0.52) 0%, transparent 48%),
+        radial-gradient(circle at 85% 15%, rgba(217, 119, 6, 0.22) 0%, transparent 40%),
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+    }
+    .book-3d-wrap {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), filter 0.28s ease;
+    }
+    .group:hover .book-3d-wrap {
+      transform: translateY(-5px) scale(1.02);
+      filter: drop-shadow(0 16px 24px rgba(11, 29, 51, 0.22));
+    }
+    .gold-rule {
+      background: linear-gradient(90deg, #D97706 0%, #FBBF24 50%, #D97706 100%);
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #94A3B8;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased selection:bg-amber-500/20 selection:text-amber-900 overflow-x-hidden">
+
+  <!-- Top Publisher Bar -->
+  <div class="bg-[#0B1D33] text-slate-300 border-b border-white/10 text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-amber-400"></span>
+        <span id="topbar-imprint" class="font-medium tracking-wide text-amber-300/95">SILICATE, CONCRETE &amp; CONSTRUCTION MATERIALS ENGINEERING PRESS</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <span id="topbar-standards" class="hidden md:inline text-slate-400">ASTM &bull; ACI &bull; AASHTO &bull; BS EN &bull; Eurocode &bull; ISO 80000-2 &bull; IUPAC</span>
+        <button id="author-toolkit-btn" data-author-only="true" type="button" onclick="openToolkitModal()" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-400/30 font-medium transition">
+          <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
+          <span id="topbar-toolkit-label">Google Sites &amp; KDP Setup</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Main Navigation -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <button type="button" onclick="navToSection('overview')" class="flex items-center gap-3 text-left group">
+        <div class="w-10 h-10 rounded-lg bg-[#142F4E] border border-amber-500/50 flex items-center justify-center text-amber-400 font-editorial font-bold text-base shadow-sm group-hover:bg-[#0F5C6E] transition">
+          HĐN
+        </div>
+        <div>
+          <div class="font-editorial font-bold text-slate-900 text-sm sm:text-base leading-tight">Huynh Duc Nha</div>
+          <div id="brand-subtitle" class="text-[11px] text-slate-500 font-medium tracking-wide">Engineering Author &amp; Monograph Series</div>
+        </div>
+      </button>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-1">
+        <button type="button" onclick="navToSection('overview')" id="nav-overview" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-[#142F4E] hover:bg-slate-100 transition">Overview</button>
+        <button type="button" onclick="navToSection('catalog')" id="nav-catalog" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-[#142F4E] hover:bg-slate-100 transition">Publications (21)</button>
+        <button type="button" onclick="navToSection('excel-portal')" id="nav-excel" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-[#142F4E] hover:bg-slate-100 transition">Companion Excel Suites</button>
+        <button type="button" onclick="navToSection('standards')" id="nav-standards" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-[#142F4E] hover:bg-slate-100 transition">Standards</button>
+        <button type="button" onclick="navToSection('authors')" id="nav-authors" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-[#142F4E] hover:bg-slate-100 transition">About Authors</button>
+      </nav>
+
+      <!-- Language Toggle + CTA + Mobile Menu -->
+      <div class="flex items-center gap-2">
+        <div class="inline-flex items-center rounded-lg bg-slate-100 p-0.5 border border-slate-200" role="group" aria-label="Language Switcher">
+          <button type="button" id="lang-btn-en" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-md text-xs font-semibold transition bg-[#142F4E] text-white shadow-sm">EN</button>
+          <button type="button" id="lang-btn-vi" onclick="setLanguage('vi')" class="px-2.5 py-1 rounded-md text-xs font-semibold transition text-slate-600 hover:text-slate-900">VI</button>
+        </div>
+        <button type="button" onclick="navToSection('excel-portal')" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#D97706] hover:bg-amber-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition">
+          <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+          <span id="header-cta-excel">Claim Excel Suite</span>
+        </button>
+        <button type="button" id="mobile-menu-toggle" onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100 border border-slate-200">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-200 px-4 py-3 space-y-1">
+      <button type="button" onclick="navToSection('overview')" id="mnav-overview" class="block w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Overview</button>
+      <button type="button" onclick="navToSection('catalog')" id="mnav-catalog" class="block w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Publications (21)</button>
+      <button type="button" onclick="navToSection('excel-portal')" id="mnav-excel" class="block w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Companion Excel Suites</button>
+      <button type="button" onclick="navToSection('standards')" id="mnav-standards" class="block w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Engineering Standards</button>
+      <button type="button" onclick="navToSection('authors')" id="mnav-authors" class="block w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">About Authors</button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="overview" class="hero-blueprint text-white relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <!-- Hero Copy -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-amber-400/30 text-amber-300 text-xs font-semibold tracking-wide">
+            <i data-lucide="award" class="w-3.5 h-3.5"></i>
+            <span id="hero-badge">OFFICIAL AMAZON KDP &amp; GOOGLE PLAY BOOKS AUTHOR PORTAL</span>
+          </div>
+
+          <h1 id="hero-title" class="font-editorial text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight tracking-tight text-white">
+            Industrial Formulation, Civil Infrastructure &amp; Materials Science Monographs
+          </h1>
+
+          <p id="hero-subtitle" class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+            Authored by <strong class="text-white font-semibold">Huynh Duc Nha, B.Eng.</strong> and <strong class="text-white font-semibold">Nguyen Tien Hung, M.Eng. / Ph.D.</strong> — bridging rigorous chemical thermodynamics, structural mechanics, and plant-scale manufacturing under full North American (<span class="text-amber-300">ASTM, ACI, AASHTO, PCI</span>) and European (<span class="text-amber-300">BS EN, Eurocode, ISO</span>) standards.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <button type="button" onclick="navToSection('catalog')" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-semibold text-sm shadow-lg shadow-amber-950/30 transition">
+              <i data-lucide="book-open" class="w-4 h-4"></i>
+              <span id="hero-btn-catalog">Explore 12 KDP English Editions</span>
+            </button>
+            <button type="button" onclick="navToSection('excel-portal')" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-sm transition">
+              <i data-lucide="download" class="w-4 h-4 text-amber-400"></i>
+              <span id="hero-btn-bonus">Request Companion Excel Workbooks</span>
+            </button>
+          </div>
+
+          <!-- Key Author Credentials Strip -->
+          <div class="pt-4 border-t border-white/10 grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <div>
+              <div id="stat-en-count" class="text-2xl sm:text-3xl font-bold text-amber-400 font-editorial">12</div>
+              <div id="stat-en-label" class="text-xs text-slate-300 mt-0.5">English KDP Monographs</div>
+            </div>
+            <div>
+              <div id="stat-pages-count" class="text-2xl sm:text-3xl font-bold text-white font-editorial">3,677</div>
+              <div id="stat-pages-label" class="text-xs text-slate-300 mt-0.5">English Technical Pages</div>
+            </div>
+            <div>
+              <div id="stat-total-count" class="text-2xl sm:text-3xl font-bold text-teal-300 font-editorial">21</div>
+              <div id="stat-total-label" class="text-xs text-slate-300 mt-0.5">Total Published Volumes</div>
+            </div>
+            <div>
+              <div class="text-2xl sm:text-3xl font-bold text-white font-editorial">US (SI)</div>
+              <div id="stat-units-label" class="text-xs text-slate-300 mt-0.5">Dual-Unit Engineering Precision</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Featured 3D Book Showcase Stack -->
+        <div class="lg:col-span-5">
+          <div class="bg-white/5 backdrop-blur-sm border border-white/15 rounded-2xl p-5 sm:p-6 shadow-2xl">
+            <div class="flex items-center justify-between mb-4">
+              <span id="featured-shelf-label" class="text-xs font-semibold uppercase tracking-wider text-amber-300">Flagship International Editions</span>
+              <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-teal-500/20 text-teal-200 border border-teal-400/30">ASTM &amp; EN / ISO</span>
+            </div>
+            <div id="hero-featured-books" class="grid grid-cols-3 gap-3 sm:gap-4 items-end"></div>
+            <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-slate-300">
+              <span id="hero-shelf-caption">Click any cover to inspect chapters, tables &amp; standards</span>
+              <button type="button" onclick="navToSection('catalog')" class="text-amber-300 hover:text-amber-200 font-semibold inline-flex items-center gap-1">
+                <span id="hero-view-all-link">Full Catalog</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="h-1 w-full gold-rule"></div>
+  </section>
+
+  <!-- Interactive Publications Catalog Section -->
+  <section id="catalog" class="py-14 sm:py-18 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+      <div>
+        <div id="catalog-eyebrow" class="text-xs font-bold uppercase tracking-wider text-[#0F5C6E] mb-1">COMPLETE MONOGRAPH &amp; TEXTBOOK LIBRARY</div>
+        <h2 id="catalog-heading" class="font-editorial text-2xl sm:text-3xl font-bold text-[#142F4E]">Published Technical Works &amp; KDP Editions</h2>
+        <p id="catalog-desc" class="text-sm text-slate-600 mt-1.5 max-w-2xl">
+          Filter by language edition, engineering discipline, or technical standard (ASTM, ACI, AASHTO, BS EN, Eurocode, ISO) to inspect full book specifications.
+        </p>
+      </div>
+
+      <!-- Edition Switcher Tabs -->
+      <div class="inline-flex flex-wrap rounded-xl bg-slate-200/80 p-1 border border-slate-300/70 self-start">
+        <button type="button" id="ed-tab-en" onclick="setEditionFilter('en')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition bg-[#142F4E] text-white shadow-sm">
+          English KDP (12)
+        </button>
+        <button type="button" id="ed-tab-vi" onclick="setEditionFilter('vi')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-700 hover:text-slate-900">
+          Vietnamese Editions (9)
+        </button>
+        <button type="button" id="ed-tab-all" onclick="setEditionFilter('all')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-700 hover:text-slate-900">
+          All Volumes (21)
+        </button>
+      </div>
+    </div>
+
+    <!-- Search, Discipline Pills & Sort Bar -->
+    <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm mb-8 space-y-4">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+        <div class="md:col-span-8 relative">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input id="catalog-search" type="text" oninput="handleSearchInput(this.value)" placeholder="Search by title, PCE, Superpave, precast, waterproofing, ASTM, Eurocode, BISAC..." class="w-full pl-10 pr-9 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0F5C6E] focus:border-transparent" />
+          <button id="clear-search-btn" type="button" onclick="clearCatalogFilters()" title="Reset filters" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <div class="md:col-span-4 flex items-center gap-2">
+          <label for="catalog-sort" id="sort-label" class="text-xs font-semibold text-slate-500 whitespace-nowrap">Sort by:</label>
+          <select id="catalog-sort" onchange="handleSortChange(this.value)" class="w-full py-2.5 px-3 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#0F5C6E]">
+            <option value="featured" id="sort-opt-featured">Featured Series Order</option>
+            <option value="pages-desc" id="sort-opt-pages">Page Count (High &rarr; Low)</option>
+            <option value="title-asc" id="sort-opt-title">Title (A &rarr; Z)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+        <div id="category-pills" class="flex flex-wrap gap-1.5"></div>
+        <div id="catalog-result-summary" class="text-xs font-medium text-slate-500"></div>
+      </div>
+    </div>
+
+    <!-- Books Grid -->
+    <div id="books-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+    <!-- Empty State -->
+    <div id="books-empty-state" class="hidden bg-white rounded-2xl border border-slate-200 p-12 text-center">
+      <div class="w-12 h-12 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center mx-auto mb-3">
+        <i data-lucide="book-x" class="w-6 h-6"></i>
+      </div>
+      <h3 id="empty-title" class="font-semibold text-slate-900 text-base">No matching publications found</h3>
+      <p id="empty-desc" class="text-sm text-slate-500 mt-1 mb-4">Try clearing your search keyword or switching to All Volumes.</p>
+      <button type="button" onclick="clearCatalogFilters()" class="px-4 py-2 rounded-xl bg-[#142F4E] text-white text-sm font-semibold hover:bg-[#0F5C6E] transition">
+        <span id="empty-reset-btn">Reset All Filters</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Companion Excel Engineering Suites Portal (Reader Bonus Hub) -->
+  <section id="excel-portal" class="py-14 sm:py-18 bg-gradient-to-br from-[#142F4E] via-[#103952] to-[#0F5C6E] text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        <!-- Left Info Column -->
+        <div class="lg:col-span-5 space-y-5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/35 text-amber-300 text-xs font-semibold">
+            <i data-lucide="calculator" class="w-3.5 h-3.5"></i>
+            <span id="excel-eyebrow">EXCLUSIVE READER ENGINEERING BONUS</span>
+          </div>
+
+          <h2 id="excel-heading" class="font-editorial text-2xl sm:text-3xl font-bold leading-snug">
+            Complimentary Automated Excel (.xlsx) Calculation Suites
+          </h2>
+
+          <p id="excel-desc" class="text-slate-200 text-sm sm:text-base leading-relaxed">
+            Every technical monograph is backed by plant-ready Microsoft Excel calculation workbooks featuring dynamic live formulas, <strong class="text-white">ISO 80000-2 &amp; IUPAC</strong> mathematical/chemical notation, highlighted input/output cells, and A4 landscape print-ready engineering sheets.
+          </p>
+
+          <div class="space-y-3 pt-1">
+            <div class="bg-white/10 border border-white/15 rounded-xl p-3.5 flex items-start gap-3">
+              <div class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-300 flex items-center justify-center shrink-0 mt-0.5">
+                <span class="font-bold text-sm">1</span>
+              </div>
+              <div>
+                <div id="step1-title" class="font-semibold text-sm text-white">Select Your Purchased Monograph</div>
+                <div id="step1-desc" class="text-xs text-slate-300 mt-0.5">Choose your Kindle eBook, KDP Paperback, or Google Play Books edition in the generator.</div>
+              </div>
+            </div>
+
+            <div class="bg-white/10 border border-white/15 rounded-xl p-3.5 flex items-start gap-3">
+              <div class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-300 flex items-center justify-center shrink-0 mt-0.5">
+                <span class="font-bold text-sm">2</span>
+              </div>
+              <div>
+                <div id="step2-title" class="font-semibold text-sm text-white">Send Automated Verification Request</div>
+                <div id="step2-desc" class="text-xs text-slate-300 mt-0.5">Click WhatsApp or copy the pre-formatted request with your Amazon Order ID or receipt screenshot.</div>
+              </div>
+            </div>
+
+            <div class="bg-white/10 border border-white/15 rounded-xl p-3.5 flex items-start gap-3">
+              <div class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-300 flex items-center justify-center shrink-0 mt-0.5">
+                <span class="font-bold text-sm">3</span>
+              </div>
+              <div>
+                <div id="step3-title" class="font-semibold text-sm text-white">Receive Full Chapter-by-Chapter Workbooks</div>
+                <div id="step3-desc" class="text-xs text-slate-300 mt-0.5">Direct delivery via WhatsApp (+84 943 943 552 / +84 943 943 542) or Zalo (0943 943 552).</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Interactive Claim Generator Card -->
+        <div class="lg:col-span-7 bg-white text-slate-900 rounded-2xl p-6 sm:p-7 shadow-2xl border border-slate-200">
+          <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-200">
+            <div>
+              <h3 id="form-title" class="font-editorial font-bold text-lg text-[#142F4E]">Reader Companion Workbook Request</h3>
+              <p id="form-subtitle" class="text-xs text-slate-500 mt-0.5">Generates an instant verification message for WhatsApp or Zalo</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold">.XLSX Ready</span>
+          </div>
+
+          <div class="space-y-4">
+            <div>
+              <label for="bonus-book-select" id="label-book-select" class="block text-xs font-semibold uppercase tracking-wide text-slate-700 mb-1.5">1. Select Book Title</label>
+              <select id="bonus-book-select" onchange="updateBonusPreview()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0F5C6E]"></select>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="bonus-platform-select" id="label-platform" class="block text-xs font-semibold uppercase tracking-wide text-slate-700 mb-1.5">2. Edition / Marketplace</label>
+                <select id="bonus-platform-select" onchange="updateBonusPreview()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0F5C6E]">
+                  <option value="Amazon KDP (Paperback)">Amazon KDP — Paperback</option>
+                  <option value="Amazon KDP (Kindle eBook)">Amazon KDP — Kindle eBook</option>
+                  <option value="Google Play Books (EPUB 3)">Google Play Books — EPUB 3</option>
+                </select>
+              </div>
+              <div>
+                <label for="bonus-order-input" id="label-order" class="block text-xs font-semibold uppercase tracking-wide text-slate-700 mb-1.5">3. Order ID / Reference (Optional)</label>
+                <input id="bonus-order-input" type="text" oninput="updateBonusPreview()" placeholder="e.g. 114-XXXXXXX-XXXXXXX" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0F5C6E]" />
+              </div>
+            </div>
+
+            <div>
+              <label for="bonus-reader-input" id="label-reader" class="block text-xs font-semibold uppercase tracking-wide text-slate-700 mb-1.5">4. Your Name &amp; Delivery Email (Optional)</label>
+              <input id="bonus-reader-input" type="text" oninput="updateBonusPreview()" placeholder="e.g. Alex Carter, P.E. — alex@engineeringfirm.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0F5C6E]" />
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <span id="label-preview" class="text-xs font-semibold uppercase tracking-wide text-slate-700">Generated Request Message</span>
+                <span id="selected-excel-badge" class="text-[11px] font-medium text-[#0F5C6E]"></span>
+              </div>
+              <textarea id="bonus-message-preview" rows="4" readonly class="w-full p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700 font-mono leading-relaxed focus:outline-none"></textarea>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+              <a id="whatsapp-primary-link" href="https://wa.me/84943943552" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-sm transition">
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                <span id="btn-wa-primary">Send via WhatsApp (+84 943 943 552)</span>
+              </a>
+              <button type="button" onclick="copyBonusMessage()" class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#142F4E] hover:bg-[#0F5C6E] text-white font-semibold text-sm shadow-sm transition">
+                <i data-lucide="copy" class="w-4 h-4"></i>
+                <span id="btn-copy-claim">Copy Request Message</span>
+              </button>
+            </div>
+
+            <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+              <div class="flex items-center gap-3">
+                <a id="whatsapp-secondary-link" href="https://wa.me/84943943542" target="_blank" rel="noopener noreferrer" class="text-[#0F5C6E] hover:underline font-medium">
+                  Alt WhatsApp: +84 943 943 542
+                </a>
+                <span>&bull;</span>
+                <button type="button" onclick="copyZaloPhone()" class="text-[#9A3412] hover:underline font-medium">
+                  Zalo (VN): 0943 943 552 (Copy)
+                </button>
+              </div>
+              <span id="response-sla">Typical verification response: within 24h</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4-Pillar Engineering Publishing Standards Section -->
+  <section id="standards" class="py-14 sm:py-18 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <div id="std-eyebrow" class="text-xs font-bold uppercase tracking-wider text-[#9A3412] mb-1">EDITORIAL &amp; TECHNICAL RIGOR</div>
+        <h2 id="std-heading" class="font-editorial text-2xl sm:text-3xl font-bold text-[#142F4E]">Four-Pillar International Engineering Publishing Standard</h2>
+        <p id="std-desc" class="text-sm text-slate-600 mt-2">
+          Every international KDP and EPUB 3 volume is engineered from the ground up for practicing engineers, plant managers, QA/QC laboratories, and university researchers worldwide.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 hover:border-[#142F4E]/40 transition">
+          <div class="w-10 h-10 rounded-xl bg-[#142F4E] text-amber-400 flex items-center justify-center mb-4">
+            <i data-lucide="scale" class="w-5 h-5"></i>
+          </div>
+          <h3 id="p1-title" class="font-editorial font-bold text-base text-[#142F4E] mb-2">Dual US Customary (SI) Units</h3>
+          <p id="p1-desc" class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Seamless side-by-side unit presentation throughout all equations, batch sheets, and tables: <code class="text-[#0F5C6E] font-semibold">psi (MPa)</code>, <code class="text-[#0F5C6E] font-semibold">lb/yd&sup3; (kg/m&sup3;)</code>, <code class="text-[#0F5C6E] font-semibold">in. (mm)</code>, and <code class="text-[#0F5C6E] font-semibold">&deg;F (&deg;C)</code>.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 hover:border-[#142F4E]/40 transition">
+          <div class="w-10 h-10 rounded-xl bg-[#0F5C6E] text-amber-300 flex items-center justify-center mb-4">
+            <i data-lucide="shield-check" class="w-5 h-5"></i>
+          </div>
+          <h3 id="p2-title" class="font-editorial font-bold text-base text-[#142F4E] mb-2">ASTM, ACI &amp; BS EN / Eurocode</h3>
+          <p id="p2-desc" class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            100% harmonized with North American (ASTM, ACI, AASHTO, PCI, ANSI, AMPP, USACE) and European/International (BS EN, Eurocode, EAD, RILEM, ISO) specifications.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 hover:border-[#142F4E]/40 transition">
+          <div class="w-10 h-10 rounded-xl bg-[#9A3412] text-amber-200 flex items-center justify-center mb-4">
+            <i data-lucide="sigma" class="w-5 h-5"></i>
+          </div>
+          <h3 id="p3-title" class="font-editorial font-bold text-base text-[#142F4E] mb-2">ISO 80000-2 &amp; IUPAC Notation</h3>
+          <p id="p3-desc" class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Publication-grade mathematical derivations (300 DPI OMML equations) and true IUPAC/cement-chemistry subscripts &amp; superscripts with bidirectional interactive page indexing.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 hover:border-[#142F4E]/40 transition">
+          <div class="w-10 h-10 rounded-xl bg-amber-600 text-white flex items-center justify-center mb-4">
+            <i data-lucide="factory" class="w-5 h-5"></i>
+          </div>
+          <h3 id="p4-title" class="font-editorial font-bold text-base text-[#142F4E] mb-2">Plant-Scale Master Batches</h3>
+          <p id="p4-desc" class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Complete 1,000 kg industrial bills of materials (BOMs), PLC batching tolerances, FMEA defect troubleshooting matrices, ISO/IEC 17025 QA/QC forms, and CAPEX/NPV models.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About the Authors Section -->
+  <section id="authors" class="py-14 sm:py-18 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="mb-10">
+      <div id="authors-eyebrow" class="text-xs font-bold uppercase tracking-wider text-[#0F5C6E] mb-1">AUTHOR BIOGRAPHIES</div>
+      <h2 id="authors-heading" class="font-editorial text-2xl sm:text-3xl font-bold text-[#142F4E]">About the Authors</h2>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <!-- Lead Author Card -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm flex flex-col justify-between">
+        <div>
+          <div class="flex items-center gap-4 mb-5">
+            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#142F4E] to-[#0F5C6E] border-2 border-amber-500/60 text-amber-300 font-editorial font-bold text-xl flex items-center justify-center shrink-0 shadow-md">
+              HĐN
+            </div>
+            <div>
+              <div class="inline-block px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-[11px] font-semibold mb-1" id="author1-role">Lead Author &amp; Series Editor</div>
+              <h3 class="font-editorial font-bold text-xl text-slate-900">Huynh Duc Nha, B.Eng.</h3>
+              <p id="author1-creds" class="text-xs text-slate-500 font-medium">Civil, Materials &amp; Industrial Chemical Engineering Specialist</p>
+            </div>
+          </div>
+
+          <p id="author1-bio1" class="text-sm text-slate-700 leading-relaxed mb-3">
+            <strong>Huynh Duc Nha</strong> is an engineering author and technical specialist focusing on concrete technology, precast structural manufacturing, silicate &amp; polymer construction chemicals, cement grinding aids, industrial coatings, and pavement materials.
+          </p>
+          <p id="author1-bio2" class="text-sm text-slate-700 leading-relaxed">
+            Across 21 comprehensive technical monographs and university textbooks—including 12 international English editions harmonized with ASTM, ACI, AASHTO, BS EN, and Eurocode standards—his work equips factory engineers, laboratory directors, and civil contractors with reproducible mix designs, industrial formulations, and automated spreadsheet engineering tools.
+          </p>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-slate-100 flex flex-wrap gap-2">
+          <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-medium">Concrete &amp; PCE Admixtures</span>
+          <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-medium">Construction Chemicals</span>
+          <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-medium">Precast &amp; QA/QC</span>
+          <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-medium">Paints, Ceramics &amp; Silicates</span>
+        </div>
+      </div>
+
+      <!-- Co-Author Card -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm flex flex-col justify-between">
+        <div>
+          <div class="flex items-center gap-4 mb-5">
+            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#0F5C6E] to-[#142F4E] border-2 border-teal-400/50 text-white font-editorial font-bold text-xl flex items-center justify-center shrink-0 shadow-md">
+              NTH
+            </div>
+            <div>
+              <div class="inline-block px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200 text-[11px] font-semibold mb-1" id="author2-role">Co-Author &amp; Academic Collaborator</div>
+              <h3 class="font-editorial font-bold text-xl text-slate-900">Nguyen Tien Hung, M.Eng. / Ph.D.</h3>
+              <p id="author2-creds" class="text-xs text-slate-500 font-medium">Structural Mechanics, Pavement &amp; Materials Engineering</p>
+            </div>
+          </div>
+
+          <p id="author2-bio1" class="text-sm text-slate-700 leading-relaxed mb-3">
+            <strong>Nguyen Tien Hung</strong> collaborates across the monograph and university textbook series in analytical mechanics of materials, statically determinate and indeterminate structural analysis, Superpave &amp; Marshall hot mix asphalt technology, chemical soil stabilization, and recycled/geopolymer concrete systems.
+          </p>
+          <p id="author2-bio2" class="text-sm text-slate-700 leading-relaxed">
+            His contributions emphasize rigorous mathematical derivations under ISO 80000-2 conventions, step-by-step worked engineering problems, finite-element and structural verification workflows, and experimental quality control protocols.
+          </p>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-slate-100 flex flex-wrap gap-2">
+          <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-medium">Mechanics of Materials</span>
+          <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-medium">Structural Analysis</span>
+          <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-medium">Hot Mix Asphalt</span>
+          <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-medium">Soil Stabilization &amp; Green Concrete</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-[#0B1D33] text-slate-300 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-white/10">
+        <div class="md:col-span-6 space-y-3">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-lg bg-[#142F4E] border border-amber-500/50 flex items-center justify-center text-amber-400 font-editorial font-bold text-sm">
+              HĐN
+            </div>
+            <span class="font-editorial font-bold text-white text-lg">Huynh Duc Nha &mdash; Engineering Press</span>
+          </div>
+          <p id="footer-tagline" class="text-xs sm:text-sm text-slate-400 max-w-md leading-relaxed">
+            Official author catalog and companion calculation workbook portal for Amazon Kindle Direct Publishing (KDP) and Google Play Books readers worldwide.
+          </p>
+        </div>
+
+        <div class="md:col-span-3 space-y-2 text-xs sm:text-sm">
+          <div id="footer-imprints-heading" class="font-semibold text-white uppercase tracking-wider text-xs mb-2">Monograph Series</div>
+          <div class="text-slate-400">Silicate &amp; Construction Materials Series</div>
+          <div class="text-slate-400">Infrastructure &amp; Precast Concrete Series</div>
+          <div class="text-slate-400">Transportation &amp; Pavement Series</div>
+          <div class="text-slate-400">Chemical &amp; Industrial Materials Series</div>
+        </div>
+
+        <div class="md:col-span-3 space-y-2 text-xs sm:text-sm">
+          <div id="footer-support-heading" class="font-semibold text-white uppercase tracking-wider text-xs mb-2">Reader Technical Desk</div>
+          <div>
+            <a href="https://wa.me/84943943552" target="_blank" rel="noopener noreferrer" class="text-amber-300 hover:text-amber-200 transition">WhatsApp: +84 943 943 552</a>
+          </div>
+          <div>
+            <a href="https://wa.me/84943943542" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-white transition">Alt WhatsApp: +84 943 943 542</a>
+          </div>
+          <div class="text-slate-400">Zalo (VN): 0943 943 552</div>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+        <div>&copy; 2026 Huynh Duc Nha &amp; Nguyen Tien Hung. All rights reserved.</div>
+        <div class="flex items-center gap-4">
+          <span>ASTM / ACI / BS EN / ISO Compliant</span>
+          <button data-author-only="true" type="button" onclick="openToolkitModal()" class="text-amber-400 hover:text-amber-300 underline font-medium">
+            Open Google Sites &amp; KDP Export Studio
+          </button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Book Specification Modal -->
+  <div id="book-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4" onclick="handleBackdropClick(event, 'book-modal')">
+    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto custom-scrollbar shadow-2xl border border-slate-200" onclick="event.stopPropagation()">
+      <div class="sticky top-0 z-10 bg-white/95 backdrop-blur border-b border-slate-200 px-6 py-4 flex items-center justify-between">
+        <span id="modal-series-badge" class="text-xs font-bold uppercase tracking-wider text-[#0F5C6E]">MONOGRAPH SPECIFICATION</span>
+        <button type="button" onclick="closeBookModal()" aria-label="Close modal" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="book-modal-body" class="p-6 sm:p-8"></div>
+    </div>
+  </div>
+
+  <!-- Author Google Sites & Amazon KDP Setup Studio Modal -->
+  <div id="toolkit-modal" data-author-only="true" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="handleBackdropClick(event, 'toolkit-modal')">
+    <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto custom-scrollbar shadow-2xl border border-slate-200" onclick="event.stopPropagation()">
+      <div class="sticky top-0 z-10 bg-[#142F4E] text-white px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <i data-lucide="sparkles" class="w-5 h-5 text-amber-400"></i>
+          <div>
+            <h3 class="font-editorial font-bold text-base sm:text-lg">Google Sites &amp; Amazon KDP Deployment Studio</h3>
+            <p class="text-[11px] text-slate-300">Xuất mã HTML sạch cho Google Sites (Full-Page Embed) &amp; Tiểu sử chuẩn cho Amazon Author Central</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeToolkitModal()" aria-label="Close studio" class="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Studio Tabs -->
+      <div class="bg-slate-100 px-6 pt-3 border-b border-slate-200 flex gap-2">
+        <button type="button" id="tk-tab-sites" onclick="switchToolkitTab('sites')" class="px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-semibold bg-white text-[#142F4E] border-t border-x border-slate-200">
+          1. Nhúng vào Google Sites (60 giây)
+        </button>
+        <button type="button" id="tk-tab-kdp" onclick="switchToolkitTab('kdp')" class="px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900">
+          2. Hồ sơ Amazon KDP Author Central
+        </button>
+      </div>
+
+      <div class="p-6 space-y-6">
+        <!-- Custom URL Input shared across both tabs -->
+        <div class="bg-amber-50/80 border border-amber-200 rounded-xl p-4">
+          <label for="custom-sites-url" class="block text-xs font-bold uppercase tracking-wide text-amber-900 mb-1.5">
+            Đường dẫn Google Sites dự kiến của bạn (tự động chèn vào Bio Amazon KDP):
+          </label>
+          <input id="custom-sites-url" type="text" value="https://sites.google.com/view/huynh-duc-nha" oninput="refreshKdpSnippets()" class="w-full px-3.5 py-2 rounded-lg border border-amber-300 bg-white text-sm font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500" />
+        </div>
+
+        <!-- Tab 1: Google Sites Full-Page Embed -->
+        <div id="tk-panel-sites" class="space-y-5">
+          <div class="bg-slate-50 rounded-xl border border-slate-200 p-5 space-y-3">
+            <h4 class="font-bold text-slate-900 text-sm sm:text-base">Quy trình 4 bước đưa trang này lên Google Sites miễn phí 100%</h4>
+            <ol class="list-decimal list-inside space-y-2 text-xs sm:text-sm text-slate-700 leading-relaxed">
+              <li>Bấm nút <strong>Sao chép Mã HTML Sạch (Bản Công khai)</strong> bên dưới — hệ thống tự động gỡ bỏ thanh công cụ cài đặt này để độc giả Amazon chỉ thấy trang Nhà xuất bản / Tác giả chuyên nghiệp.</li>
+              <li>Mở <a href="https://sites.google.com/new" target="_blank" rel="noopener noreferrer" class="text-[#0F5C6E] font-semibold underline">Google Sites (sites.google.com/new)</a>, tạo một trang trống mới và đặt tên thương hiệu ở góc trên bên trái là <code>Huynh Duc Nha — Engineering Press</code>.</li>
+              <li>Ở cột phải, chọn thẻ <strong>Trang (Pages)</strong> &rarr; di chuột vào dấu <strong>+</strong> ở dưới cùng &rarr; chọn <strong>Nhúng toàn trang (Full page embed)</strong> &rarr; bấm <strong>Thêm mã tùy chỉnh (Add custom code / Embed code)</strong> &rarr; dán toàn bộ mã HTML vừa sao chép &rarr; nhấn <strong>Tiếp theo (Next) &rarr; Chèn (Insert)</strong>, rồi đặt trang đó làm <strong>Trang chủ (Make homepage)</strong>.</li>
+              <li>Bấm nút <strong>Công bố (Publish)</strong> góc phải trên cùng, nhập địa chỉ web (ví dụ: <code>huynh-duc-nha</code> để có link <code>https://sites.google.com/view/huynh-duc-nha</code>), đảm bảo quyền xem là <strong>Công khai (Public)</strong>, sau đó dán link này vào <strong>Amazon Author Central</strong> và trang cuối sách KDP.</li>
+            </ol>
+          </div>
+
+          <div class="flex flex-wrap gap-3">
+            <button type="button" onclick="copyCleanSitesHtml()" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#142F4E] hover:bg-[#0F5C6E] text-white font-semibold text-sm shadow-md transition">
+              <i data-lucide="code-2" class="w-4 h-4 text-amber-400"></i>
+              <span>Sao chép Mã HTML Sạch (Dán vào Google Sites)</span>
+            </button>
+            <a href="https://sites.google.com/new" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-sm border border-slate-300 transition">
+              <i data-lucide="external-link" class="w-4 h-4"></i>
+              <span>Mở Google Sites</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Tab 2: Amazon Author Central Bio & Back-Matter -->
+        <div id="tk-panel-kdp" class="hidden space-y-5">
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-xs font-bold uppercase tracking-wide text-slate-700">Tiểu sử Tiếng Anh chuẩn Amazon Author Central (Dán vào mục Biography tại author.amazon.com)</span>
+              <span id="kdp-bio-char-count" class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200"></span>
+            </div>
+            <textarea id="kdp-bio-en" rows="8" readonly class="w-full p-3.5 rounded-xl bg-slate-50 border border-slate-300 text-xs sm:text-sm text-slate-800 leading-relaxed font-mono"></textarea>
+            <div class="mt-2 flex flex-wrap gap-2">
+              <button type="button" onclick="copyTextById('kdp-bio-en', 'Đã sao chép Tiểu sử Amazon Author Central — Tiếng Anh!')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#142F4E] hover:bg-[#0F5C6E] text-white text-xs font-semibold transition">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                <span>Copy English Biography</span>
+              </button>
+              <a href="https://author.amazon.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 text-xs font-semibold transition">
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                <span>Mở Amazon Author Central</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-slate-200">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-xs font-bold uppercase tracking-wide text-slate-700">Đoạn chèn Trang Bản quyền / Cuối sách KDP (Back-Matter Callout nhận Excel &amp; dẫn về Google Sites)</span>
+            </div>
+            <textarea id="kdp-backmatter-en" rows="5" readonly class="w-full p-3.5 rounded-xl bg-slate-50 border border-slate-300 text-xs sm:text-sm text-slate-800 leading-relaxed font-mono"></textarea>
+            <div class="mt-2">
+              <button type="button" onclick="copyTextById('kdp-backmatter-en', 'Đã sao chép đoạn Back-Matter chèn vào sách KDP!')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#0F5C6E] hover:bg-[#142F4E] text-white text-xs font-semibold transition">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                <span>Copy KDP Book Back-Matter Snippet</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="app-toast" class="hidden fixed bottom-5 right-5 z-50 max-w-sm bg-[#142F4E] text-white px-4 py-3 rounded-xl shadow-2xl border border-amber-400/40 flex items-center gap-2.5 text-xs sm:text-sm font-medium">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-amber-400 shrink-0"></i>
+    <span id="app-toast-msg">Copied to clipboard</span>
+  </div>
+
+  <script>
+    // Verified Catalog Grounded in Published & Typeset Monographs (21 Volumes: 12 EN + 9 VI)
+    const BOOKS = [
+      {
+        id: "en-concrete-pce",
+        edition: "en",
+        featuredRank: 1,
+        category: "concrete",
+        theme: "navy",
+        iconType: "cube",
+        title: "Guide to Concrete Mix Design and PCE Additive Production",
+        subtitle: "US Customary (SI) Dual-Unit Monograph with CP1–CP4 Mix Design Databases & Polycarboxylate Synthesis",
+        authors: "Huynh Duc Nha, B.Eng. • Nguyen Tien Hung, M.Eng.",
+        year: 2026,
+        pages: 469,
+        series: "Silicate, Concrete & Construction Materials Series",
+        structure: "29 XHTML Sections • 361 Technical Tables • 63 OMML 300-DPI Equations • CP1–CP4 Mix Databases",
+        standards: ["ASTM", "ACI", "EN", "ISO 80000-2", "IUPAC"],
+        bisac: ["TEC021000", "TEC009020"],
+        excelSuite: "Concrete Mix Design & PCE Synthesis Calculation Workbooks (.xlsx)",
+        playUrl: "",
+        summaryEn: "Comprehensive plant and laboratory reference covering conventional and high-performance concrete proportioning alongside industrial synthesis, radical copolymerization, and dosage optimization of polycarboxylate ether (PCE) superplasticizers.",
+        summaryVi: "Chuyên khảo quốc tế toàn diện về thiết kế cấp phối bê tông thực nghiệm (kèm 4 cơ sở dữ liệu cấp phối CP1–CP4) và công nghệ tổng hợp đồng trùng hợp gốc tự do sản xuất phụ gia siêu dẻo Polycarboxylate Ether (PCE)."
+      },
+      {
+        id: "en-construction-chemicals",
+        edition: "en",
+        featuredRank: 2,
+        category: "chemicals",
+        theme: "teal",
+        iconType: "flask",
+        title: "Handbook of Construction Chemicals Manufacturing and Formulation Technology",
+        subtitle: "Silicate Binder Chemistry, Polymer-Modified Dry-Mix Mortars, Waterproofing Membranes, Concrete Admixtures & Structural Repair",
+        authors: "Huynh Duc Nha, B.Eng. • Nguyen Tien Hung, M.Eng.",
+        year: 2026,
+        pages: 643,
+        series: "Silicate Engineering & Construction Materials Series",
+        structure: "10 Comprehensive Chapters & Master Appendices • 561 Formulation & Spec Tables • 14 Plant Process Flowsheets",
+        standards: ["ASTM", "ACI", "ANSI", "USACE", "GRI", "BS EN", "EAD", "DIN", "ISO"],
+        bisac: ["TEC021000", "TEC009010", "TEC005000"],
+        excelSuite: "Dry-Mix Mortar, Waterproofing & Admixture BOM Calculation Suite (.xlsx)",
+        playUrl: "",
+        summaryEn: "Encyclopedic 643-page formulation handbook covering OPC/CAC/CSA ternary binders, tile adhesives (C1–C2S1), self-leveling compounds, PU/Polyurea liquid membranes, crystalline waterproofing, joint sealants, and a 43,000-ton/year plant financial model.",
+        summaryVi: "Đại cẩm nang 643 trang về hóa học chất kết dính phức hợp OPC–CAC–CSA, vữa khô trộn sẵn biến tính polymer, màng chống thấm PU/Polyurea, phụ gia kết tinh mao dẫn, keo trám khe và mô hình tài chính nhà máy 43.000 tấn/năm."
+      },
+      {
+        id: "en-hma",
+        edition: "en",
+        featuredRank: 3,
+        category: "pavement",
+        theme: "terracotta",
+        iconType: "road",
+        title: "Science and Technology of Hot Mix Asphalt Production",
+        subtitle: "Superpave PG Binder Rheology, Marshall & Volumetric Mix Design, Batch/Drum Plant Control & Airfield Pavements",
+        authors: "Huynh Duc Nha, P.E. • Nguyen Tien Hung, Ph.D.",
+        year: 2026,
+        pages: 337,
+        series: "Transportation & Pavement Engineering Monograph Series",
+        structure: "5 Parts • 14 Chapters • 4 Appendices (A–D) • 335 Tables • 125 Equations • 40 Mix Cases (MD.01–MD.40) • 64 Solved Problems",
+        standards: ["AASHTO M 320 / M 323 / R 35", "ASTM D6927 / D8225", "FAA P-401", "BS EN 13108 / 12697", "US EPA 40 CFR"],
+        bisac: ["TEC009020", "TEC021000", "TEC009140"],
+        excelSuite: "14-Workbook Hot Mix Asphalt Volumetric, Gradation & Plant PLC Suite (.xlsx)",
+        playUrl: "",
+        summaryEn: "Unabridged international edition uniting Superpave Performance-Graded (PG) asphalt rheology, Bailey aggregate packing, SMA/WMA/RAP mix engineering, 40 PLC batching case studies, and airfield/highway QA/QC protocols.",
+        summaryVi: "Ấn bản tiếng Anh quốc tế toàn văn kết hợp lưu biến nhựa đường PG Superpave, phối hợp cốt liệu, 40 tình huống thiết kế cấp phối kèm bảng cân PLC (MD.01–MD.40) và kiểm soát chất lượng mặt đường sân bay – cao tốc."
+      },
+      {
+        id: "en-green-concrete",
+        edition: "en",
+        featuredRank: 4,
+        category: "concrete",
+        theme: "teal",
+        iconType: "leaf",
+        title: "Green Concrete Technology Using Recycled Materials",
+        subtitle: "Recycled Concrete Aggregates (RCA), Supplementary Cementitious Materials, Alkali-Activated Geopolymers & Carbon Footprint Optimization",
+        authors: "Huynh Duc Nha, P.E. • Nguyen Tien Hung, M.Sc.",
+        year: 2026,
+        pages: 318,
+        series: "Silicate, Concrete & Construction Materials Series",
+        structure: "6 Comprehensive Chapters (Pages i–xii & 1–306) • 28 Technical Figures • 118 Scholarly References",
+        standards: ["ASTM", "ACI", "AASHTO", "US EPA", "BS EN", "Eurocode 2 (EN 1992)", "RILEM"],
+        bisac: ["TEC021000", "TEC009020", "TEC005000", "TEC063000", "TEC010000"],
+        excelSuite: "Recycled Aggregate & Geopolymer Concrete Mix Design Excel Suite (.xlsx)",
+        playUrl: "",
+        summaryEn: "Rigorous engineering guide to recycled aggregate treatment, high-volume fly ash/slag/silica fume systems, alkali-activated geopolymer reaction stoichiometry, structural Eurocode 2 & ACI design modifications, and lifecycle CO2 assessment.",
+        summaryVi: "Chuyên khảo chuyên sâu về xử lý cốt liệu bê tông tái chế, phụ gia khoáng hoạt tính cao, thiết kế cấp phối bê tông địa polymer kiềm hoạt hóa, tính toán kết cấu theo ACI & Eurocode 2 và đánh giá phát thải carbon."
+      },
+      {
+        id: "en-precast",
+        edition: "en",
+        featuredRank: 5,
+        category: "concrete",
+        theme: "navy",
+        iconType: "bridge",
+        title: "Modern Precast Concrete Manufacturing Technology Handbook",
+        subtitle: "Prestressed Spun Piles, Super-T Bridge Girders, Concrete Pipes, Box Culverts, Hollow-Core Slabs & TBM Tunnel Segments",
+        authors: "Huynh Duc Nha, B.Eng. • Nguyen Tien Hung, M.Eng.",
+        year: 2026,
+        pages: 286,
+        series: "Infrastructure Engineering & Construction Materials Series",
+        structure: "12 Chapters • 5 Engineering Appendices • 65 International Standards • 22 ISO 9001 & ISO/IEC 17025 QA/QC Forms • 27 CAD Figures",
+        standards: ["ASTM", "ACI", "PCI", "AASHTO", "AWS", "ASME", "EN", "Eurocode", "fib", "ISO 9001"],
+        bisac: ["TEC009020", "TEC005000", "TEC021000"],
+        excelSuite: "Precast Steam Curing, Prestressing Loss & Structural Check Workbooks (.xlsx)",
+        playUrl: "",
+        summaryEn: "Factory-floor to structural design manual covering centrifugal PC/PHC spun piles, post-tensioned Super-T bridge girders, dry-cast pipes, extruded hollow-core slabs, and CNC-molded TBM metro tunnel segments.",
+        summaryVi: "Sổ tay công nghệ nhà máy cấu kiện đúc sẵn hiện đại: cọc ống ly tâm DƯL (PC/PHC), dầm cầu Super-T, ống cống rung ép lõi khô, tấm sàn rỗng đùn ép Hollow-Core và vỏ hầm Metro TBM."
+      },
+      {
+        id: "en-qaqc",
+        edition: "en",
+        featuredRank: 6,
+        category: "concrete",
+        theme: "slate",
+        iconType: "shield",
+        title: "Construction Quality Control & Technical Specification Handbook",
+        subtitle: "Structural & Prestressed Concrete, Epoxy-Coated Strand, Drilled Shafts, Steel Pipe Piles, Sacrificial Anodes & Protective Coatings",
+        authors: "Huynh Duc Nha, B.Eng.",
+        year: 2026,
+        pages: 266,
+        series: "Infrastructure Engineering & Construction Materials Series",
+        structure: "4 Specialized Parts • 12 Specification Chapters (Codes 01000–08400) • 33 Testing Frequency & Acceptance Tables",
+        standards: ["ASTM", "ACI", "AASHTO", "AWS", "AMPP/NACE/SSPC", "PTI", "PCI", "FHWA", "EN", "Eurocode", "FIDIC", "ISO/IEC 17025"],
+        bisac: ["TEC005000", "TEC009020", "TEC021000"],
+        excelSuite: "QA/QC Inspection Lot Sampling & Concrete Statistical Control Sheets (.xlsx)",
+        playUrl: "",
+        summaryEn: "Master specification and field QA/QC inspection handbook structured under CSI/international specification divisions (01000–08400) for heavy civil, marine, bridge, deep foundation, and cathodic protection projects.",
+        summaryVi: "Cẩm nang chỉ dẫn kỹ thuật và kiểm soát chất lượng thi công (mã quy trình 01000–08400) cho bê tông kết cấu – dự ứng lực, cọc khoan nhồi, cọc ống thép, anode hy sinh và sơn bảo vệ công trình."
+      },
+      {
+        id: "en-paints",
+        edition: "en",
+        featuredRank: 7,
+        category: "chemicals",
+        theme: "terracotta",
+        iconType: "layers",
+        title: "Science and Manufacturing Technology of Paints and Coatings",
+        subtitle: "Film Formation Physical Chemistry, PVC/CPVC Formulation Design, Bead-Mill Dispersion, Quality Control & Plant Engineering",
+        authors: "Huynh Duc Nha, B.Eng. • Nguyen Tien Hung, M.Sc.",
+        year: 2026,
+        pages: 265,
+        series: "Chemical Engineering & Industrial Materials Monograph Series",
+        structure: "4 Parts • 10 Chapters • 4 Appendices • 114 Worked Examples • 48 Exercises • 56 Industrial 1,000-kg Batch Formulations",
+        standards: ["ASTM", "US EPA Method 24", "AMPP/SSPC", "NFPA", "OSHA", "UL 263", "ISO", "EN", "ATEX"],
+        bisac: ["TEC009010", "TEC021000", "SCI013060"],
+        excelSuite: "10-Workbook Paint PVC/CPVC, Kubelka-Munk, VOC & Plant Engineering Suite (43 Sheets, 2,793 Formulas)",
+        playUrl: "",
+        summaryEn: "Covers polymer binder chemistry, Pigment Volume Concentration (PVC/CPVC), HLB & Hansen solubility dispersion design, high-speed dissolver and bead-mill scale-up, architectural/anticorrosive/intumescent 1,000-kg BOMs, and ATEX/NFPA plant safety.",
+        summaryVi: "Trình bày toàn diện hóa lý tạo màng sơn, thiết kế đơn phối liệu theo PVC/CPVC, nghiền phân tán, 56 đơn phối liệu mẻ chuẩn 1.000 kg (sơn kiến trúc, chống ăn mòn, chống cháy) và thiết kế nhà máy chuẩn ATEX/NFPA."
+      },
+      {
+        id: "en-ceramic-tile",
+        edition: "en",
+        featuredRank: 8,
+        category: "ceramics",
+        theme: "navy",
+        iconType: "grid",
+        title: "Handbook of Ceramic Tile Manufacturing Technology and Batch Formulation Calculations",
+        subtitle: "ASTM / ANSI & European EN / ISO Edition — Triaxial Porcelain Body Design, Seger Glaze Chemistry, Spray Drying & Roller Kiln Firing",
+        authors: "Huynh Duc Nha, B.Eng. • Nguyen Tien Hung, M.Eng.",
+        year: 2026,
+        pages: 248,
+        series: "Silicate, Concrete & Construction Materials Engineering Monograph Series",
+        structure: "135 Engineering & Batch Tables • 32 Display Equation Cards • 20 High-Resolution Process & Firing Diagrams",
+        standards: ["ASTM", "ANSI A137.1 / A326.3", "BS EN 14411", "EN ISO 10545", "BS EN 12004", "EU CPR 305/2011"],
+        bisac: ["TEC021010", "TEC021000", "TEC020000", "TEC009010", "TEC009060"],
+        excelSuite: "Ceramic Body Oxide Balance, Seger Glaze & Kiln Heat-Balance Excel Suite (.xlsx)",
+        playUrl: "",
+        summaryEn: "Quantitative silicate engineering manual detailing raw clay/feldspar/quartz oxide-to-mineral rational analysis, Seger molecular glaze formulas, thermal expansion matching, hydraulic pressing, and fast single-firing roller kiln curves.",
+        summaryVi: "Chuyên khảo kỹ thuật silicat định lượng về tính toán bài phối liệu xương gạch Porcelain/Granite, công thức Seger men – engobe, cân bằng giãn nở nhiệt, sấy phun, ép thủy lực và đường cong nung lò thanh lăn."
+      },
+      {
+        id: "en-grinding-aids",
+        edition: "en",
+        featuredRank: 9,
+        category: "ceramics",
+        theme: "teal",
+        iconType: "cog",
+        title: "Science and Technology of Cement Grinding Aids — ASTM & EN / ISO Edition",
+        subtitle: "Comminution Fracture Mechanics, Alkanolamine/Glycol/PCE Formulation Design, Ball & Vertical Roller Mill Optimization & Low-Carbon Cements",
+        authors: "Huynh Duc Nha, B.Eng. • Nguyen Tien Hung, M.Eng.",
+        year: 2026,
+        pages: 228,
+        series: "Silicate, Concrete & Construction Materials Engineering Monograph Series",
+        structure: "4 Parts • 13 Chapters • 70 OMML Equations • 43 Tables • 131 Formulation & Plant Case Studies • 114 Exercise Solutions",
+        standards: ["ASTM C465 / C150 / C595", "ACI", "ANSI", "EN 197-1 / EN 934", "ISO 9001"],
+        bisac: ["TEC021000", "TEC009010", "TEC020000"],
+        excelSuite: "14-Workbook Cement Grinding Aid Formulation (GA-01..SP-24) & Mill Trial Suite (.xlsx)",
+        playUrl: "",
+        summaryEn: "In-depth treatise on surface energy neutralization in clinker grinding, TEA/TIPA/DEIPA/glycol molecular synergy, strength-enhancer formulation, separator Tromp curves, and industrial plant trial auditing.",
+        summaryVi: "Chuyên khảo chuyên sâu về cơ lý hóa nghiền mịn xi măng, thiết kế phụ gia trợ nghiền và tăng cường độ (TEA, TIPA, DEIPA, Glycol, PCE), đường cong phân ly Tromp và quy trình chạy thử công nghiệp."
+      },
+      {
+        id: "en-self-leveling",
+        edition: "en",
+        featuredRank: 10,
+        category: "concrete",
+        theme: "slate",
+        iconType: "layers",
+        title: "Science and Technology of Decorative Stone-Look and Wood-Look Self-Leveling Flooring Materials",
+        subtitle: "Ternary Ettringite-Controlled Cementitious Overlays, Epoxy/Polyurethane Terrazzo & Polymer Flooring Systems",
+        authors: "Huynh Duc Nha, B.Eng. • Nguyen Tien Hung, M.Eng.",
+        year: 2026,
+        pages: 213,
+        series: "Silicate, Concrete & Construction Materials Series",
+        structure: "6 Parts • 15 Chapters • Appendices A–I • 190 Technical Tables • 549 IUPAC/Bogue Chemical Expressions • 27 Figures",
+        standards: ["ASTM", "ACI", "ICRI", "NTMA", "ANSI", "EN 13813", "DIN", "ISO/IEC"],
+        bisac: ["TEC021000", "TEC005000", "TEC009010", "TEC020000", "ARC010000"],
+        excelSuite: "Self-Leveling Overlay Shrinkage-Compensation & Polymer Flooring Excel Suite (.xlsx)",
+        playUrl: "",
+        summaryEn: "Covers rheology of self-leveling toppings, dimensional stability via OPC–CAC–calcium sulfate hydration control, decorative marble/terrazzo vein formation, wood-grain textured overlays, and moisture-vapor mitigation.",
+        summaryVi: "Phân tích lưu biến vữa tự san phẳng trang trí vân đá – vân gỗ, kiểm soát bù co ngót hệ ba cấu tử OPC–CAC–Thạch cao, sàn Terrazzo gốc nhựa Epoxy/PU và xử lý ẩm nền bê tông theo ICRI/ASTM."
+      },
+      {
+        id: "en-engineered-stone",
+        edition: "en",
+        featuredRank: 11,
+        category: "concrete",
+        theme: "navy",
+        iconType: "gem",
+        title: "Handbook of Decorative Engineered Stone & Architectural Concrete Technology",
+        subtitle: "Vacuum Vibro-Compaction Quartz Slabs, UHPC Architectural Panels, GFRC Facades & Terrazzo Manufacturing",
+        authors: "Huynh Duc Nha, B.Eng. • Nguyen Tien Hung, M.Eng.",
+        year: 2026,
+        pages: 212,
+        series: "Silicate, Concrete & Construction Materials Series",
+        structure: "25 Structured Units • 50 Factory Master Batch Sheets (#01–#50) • 50 Plant Defect Diagnostics (#8.1–#8.50) • 18 Technical Charts",
+        standards: ["ASTM C1799 / C1364", "ACI 211.1 / 239R / 548.3R", "NSF/ANSI 51", "UL 2818", "BS EN 14617", "EN 15285 / 15286"],
+        bisac: ["TEC021000", "TEC005000", "ARC010000"],
+        excelSuite: "50 Master Batch Sheets & Resin/Quartz Packing Calculation Suite (.xlsx)",
+        playUrl: "",
+        summaryEn: "Industrial production manual featuring 50 ready-to-weigh factory batch sheets and 50 root-cause defect remedies across resin-bound quartz slabs, solid-surface acrylic/stone composites, architectural UHPC, and GFRC panels.",
+        summaryVi: "Cẩm nang sản xuất đá nhân tạo gốc thạch anh rung ép chân không và bê tông kiến trúc UHPC/GFRC với 50 phiếu cân mẻ trộn nhà máy (#01–#50) và 50 hồ sơ chẩn đoán khuyết tật dây chuyền (#8.1–#8.50)."
+      },
+      {
+        id: "en-hpc-clc",
+        edition: "en",
+        featuredRank: 12,
+        category: "concrete",
+        theme: "teal",
+        iconType: "cube",
+        title: "Manufacturing Technology of High-Performance Concrete Units (HPC) and Cellular Lightweight Concrete (CLC)",
+        subtitle: "Vibro-Compacted Masonry Blocks, Interlocking Pavers, Protein/Synthetic Foam Generation & Thermal-Acoustic Design",
+        authors: "Huynh Duc Nha, B.Eng. • Nguyen Tien Hung, M.Eng.",
+        year: 2026,
+        pages: 192,
+        series: "Silicate, Concrete & Construction Materials Series",
+        structure: "3 Parts • 27 Specialized Chapters • 14 Engineering Process & Performance Diagrams",
+        standards: ["ASTM C90 / C936 / C869", "ACI 523", "BS EN 771-3 / EN 1338", "Eurocode", "ISO 9001", "ISO/IEC 17025"],
+        bisac: ["TEC021000", "TEC005000", "TEC009020"],
+        excelSuite: "HPC Vibro-Block & CLC Foam Density Proportioning Workbooks (.xlsx)",
+        playUrl: "",
+        summaryEn: "Details zero-slump intensive mixing and vibro-compaction for high-strength concrete pavers/blocks alongside preformed foam stability, pore-structure engineering, and thermal conductivity design for non-autoclaved CLC.",
+        summaryVi: "Chuyên khảo công nghệ sản xuất gạch bê tông tính năng cao (HPC) rung ép cường độ lớn và gạch bê tông nhẹ bọt khí (CLC) cách âm – cách nhiệt theo tiêu chuẩn ASTM/ACI và BS EN."
+      },
+
+      // 9 Vietnamese Editions & University Textbooks
+      {
+        id: "vi-btn",
+        edition: "vi",
+        featuredRank: 13,
+        category: "pavement",
+        theme: "navy",
+        iconType: "road",
+        title: "Khoa học và Công nghệ Sản xuất Bê tông nhựa nóng",
+        subtitle: "Cơ sở Lưu biến Nhựa đường, 40 Ví dụ Thiết kế Cấp phối TK.01–TK.40, Vận hành Trạm trộn & Kiểm soát Chất lượng",
+        authors: "Ks. Huỳnh Đức Nhã • TS. Nguyễn Tiến Hưng",
+        year: 2026,
+        pages: 406,
+        series: "Tủ sách Khoa học & Công nghệ Xây dựng Công trình Giao thông",
+        structure: "5 Phần • 14 Chương • 4 Phụ lục A–D • 40 Ví dụ cấp phối (TK.01–TK.40) • 64 Bài tập giải chi tiết • 33 Biểu đồ 300 DPI",
+        standards: ["TCVN / AASHTO / ASTM / BS EN", "ISO 80000-2", "IUPAC"],
+        bisac: ["TEC009140", "TEC021000", "TEC009020"],
+        excelSuite: "Bộ 14 file Excel (.xlsx) tính toán tự động từng chương (38 sheet, 774 công thức sống)",
+        playUrl: "https://play.google.com/store/books/details?id=xjoyEgAAQBAJ",
+        summaryEn: "Original 406-page Vietnamese monograph on hot mix asphalt science, volumetric mix design (40 full case studies), asphalt plant automation, and companion 14-workbook calculation suite.",
+        summaryVi: "Chuyên khảo toàn diện 406 trang gồm 5 Phần – 14 Chương, 40 kịch bản thiết kế cấp phối thực chiến, 64 bài giải chi tiết và trọn bộ 14 file Excel tự động hóa tính toán từng chương."
+      },
+      {
+        id: "vi-soil",
+        edition: "vi",
+        featuredRank: 14,
+        category: "pavement",
+        theme: "teal",
+        iconType: "layers",
+        title: "Khoa học và Công nghệ Hóa rắn Đất bằng Phụ gia",
+        subtitle: "Cơ chế Hóa lý Đất – Chất kết dính, 24 Đơn phối liệu ĐPL-01–ĐPL-24, Thiết kế Nền đường & Xử lý Nền đất yếu",
+        authors: "Ks. Huỳnh Đức Nhã • ThS. Nguyễn Tiến Hưng",
+        year: 2026,
+        pages: 366,
+        series: "Tủ sách Khoa học và Công nghệ Vật liệu Hiện đại",
+        structure: "4 Phần • 12 Chương • 5 Phụ lục A–E • 168 Phương trình • 83 Bảng • 108 Ví dụ • 96 Bài tập giải chi tiết",
+        standards: ["ASTM / AASHTO / BS EN / TCVN", "ISO 80000-2", "IUPAC"],
+        bisac: ["TEC009150", "TEC009140", "TEC021000"],
+        excelSuite: "Bộ file Excel (.xlsx) tính toán phối liệu hóa rắn đất & thiết kế thi công",
+        playUrl: "https://play.google.com/store/books/details?id=D-M0EgAAQBAJ",
+        summaryEn: "366-page monograph on chemical and polymeric soil stabilization, featuring 5 soil profiles, 24 industrial additive formulations, 108 worked examples, and 96 solved engineering problems.",
+        summaryVi: "Chuyên khảo 366 trang hệ thống hóa cơ chế hóa rắn đất bằng xi măng, vôi, tro xỉ, polymer và enzyme kèm 5 hồ sơ địa chất ĐC-01..05, 24 đơn phối liệu và 204 ví dụ – bài giải chi tiết."
+      },
+      {
+        id: "vi-precast",
+        edition: "vi",
+        featuredRank: 15,
+        category: "concrete",
+        theme: "navy",
+        iconType: "bridge",
+        title: "Khoa học và Công nghệ Sản xuất Cấu kiện Bê tông Đúc sẵn Hiện đại",
+        subtitle: "Cọc Ly tâm DƯL (PC/PHC), Dầm Cầu Super T, Cống Tròn & Cống Hộp BTCT, Sàn Rỗng & Vỏ Hầm Metro",
+        authors: "Ks. Huỳnh Đức Nhã • ThS. Nguyễn Tiến Hưng",
+        year: 2026,
+        pages: 357,
+        series: "Tủ sách Khoa học và Công nghệ Vật liệu Hiện đại",
+        structure: "43 Bài toán thực tế giải chi tiết • 337 Bảng thông số & định mức • 22 Biểu mẫu ISO 9001:2015 • FMEA 35 kịch bản",
+        standards: ["65+ Tiêu chuẩn: ASTM, AASHTO, ACI, BS EN, PCI, JIS, TCVN"],
+        bisac: ["TEC009020", "TEC005000", "TEC021000"],
+        excelSuite: "Bộ file Excel (.xlsx) tính toán cấu kiện đúc sẵn, dự ứng lực & tài chính nhà máy",
+        playUrl: "https://books.google.com/books/about/C%E1%BA%A9m_nang_c%C3%B4ng_ngh%E1%BB%87_c%E1%BA%A5u_ki%E1%BB%87n_b%C3%AA.html?id=bq8jEgAAQBAJ",
+        summaryEn: "357-page industrial precast concrete handbook covering spun piles, Super-T bridge girders, pipes/culverts, hollow-core slabs, TBM metro segments, and plant financial modeling.",
+        summaryVi: "Cẩm nang 357 trang dành cho Ban giám đốc nhà máy, kỹ sư công nghệ và QA/QC về cọc ly tâm PC/PHC, dầm Super-T, cống BTCT, sàn rỗng Hollow-Core và tấm vỏ hầm Metro TBM."
+      },
+      {
+        id: "vi-fertilizer",
+        edition: "vi",
+        featuredRank: 16,
+        category: "chemicals",
+        theme: "terracotta",
+        iconType: "leaf",
+        title: "Công nghệ Sản xuất, Phối liệu & Kiểm soát Chất lượng Phân bón Hữu cơ Công nghiệp",
+        subtitle: "Ủ Hiếu khí Công nghệ cao, Cân bằng C/N – NPK – Vi sinh, Tạo hạt Dây chuyền & Quản trị Chất lượng Nhà máy",
+        authors: "Ks. Huỳnh Đức Nhã • ThS. Nguyễn Tiến Hưng",
+        year: 2026,
+        pages: 301,
+        series: "Tủ Sách Kỹ Thuật Bách Khoa & Xây Dựng",
+        structure: "9 Chương chuyên sâu • 16 Phụ lục tra cứu A–Q • Hệ ký hiệu chuẩn ISO 80000-2 & IUPAC",
+        standards: ["ISO 80000-2", "IUPAC", "Industrial Fertilizer QA/QC"],
+        bisac: ["TEC003000", "TEC009010"],
+        excelSuite: "Bộ 9 file Excel (.xlsx) tính toán phối liệu C/N, ẩm độ & dây chuyền (34 sheet, 460 công thức)",
+        playUrl: "",
+        summaryEn: "301-page industrial organic and bio-organic fertilizer manufacturing monograph accompanied by a 9-workbook automated formulation and mass-balance spreadsheet suite.",
+        summaryVi: "Chuyên khảo 301 trang gồm 9 Chương và 16 Phụ lục A–Q kèm trọn bộ 9 file Excel (34 bảng tính, 460 công thức sống) tính toán phối liệu mẻ ủ, tạo hạt và kiểm soát chất lượng."
+      },
+      {
+        id: "vi-grinding",
+        edition: "vi",
+        featuredRank: 17,
+        category: "ceramics",
+        theme: "teal",
+        iconType: "cog",
+        title: "Khoa học và Công nghệ Chất trợ nghiền Xi măng",
+        subtitle: "Cơ sở Hóa lý Nghiền mịn, Thiết kế Phối liệu Phụ gia, Quản trị ISO 9001:2015 & Tối ưu hóa Hệ thống Nghiền Phát thải Thấp",
+        authors: "Ks. Huỳnh Đức Nhã • ThS. Nguyễn Tiến Hưng",
+        year: 2026,
+        pages: 283,
+        series: "Tủ sách Khoa học và Công nghệ Vật liệu Hiện đại",
+        structure: "4 Phần • 13 Chương • 4 Phụ lục A–D • 70 Phương trình OMML • 132 Ví dụ & ĐPL • 114 Bài tập & lời giải",
+        standards: ["ASTM / EN / TCVN", "ISO 9001:2015", "ISO 80000-2", "IUPAC"],
+        bisac: ["TEC021000", "TEC009010"],
+        excelSuite: "Bộ 14 file Excel (.xlsx) gồm 43 sheet, 521 công thức sống & 24 đơn phối liệu GA-01..SP-24",
+        playUrl: "https://play.google.com/store/books/details?id=fZ0zEgAAQBAJ",
+        summaryEn: "283-page Vietnamese monograph on cement grinding aid formulation, mill circuit optimization, and industrial plant trials, paired with 14 automated Excel workbooks.",
+        summaryVi: "Chuyên khảo 283 trang trình bày cơ sở hóa lý nghiền mịn, 24 đơn phối liệu chuẩn GA-01..SP-24, 114 bài giải chi tiết và bộ 14 file Excel tự động tính toán Plant Trial."
+      },
+      {
+        id: "vi-adhesives",
+        edition: "vi",
+        featuredRank: 18,
+        category: "chemicals",
+        theme: "slate",
+        iconType: "flask",
+        title: "Khoa học và Công nghệ Sản xuất Keo dán Gỗ, Keo dán Nhựa và Hóa chất Tách – Tháo khuôn",
+        subtitle: "Tổng hợp Nhựa UF/MF/PF/PVAc/PU, Keo Dung môi – Nhiệt nóng chảy & Hệ Nhũ tương Tách khuôn Công nghiệp",
+        authors: "Ks. Huỳnh Đức Nhã • ThS. Nguyễn Tiến Hưng",
+        year: 2026,
+        pages: 275,
+        series: "Tủ Sách Kỹ Thuật Bách Khoa & Xây Dựng",
+        structure: "7 Phần • 16 Chương • 4 Phụ lục A–D • 87 Bài tập có lời giải chi tiết (Mục H.1–H.16)",
+        standards: ["ASTM / EN / ISO", "ISO 80000-2", "IUPAC"],
+        bisac: ["TEC009010", "TEC021000", "TEC020000", "SCI013060"],
+        excelSuite: "Bộ 17 file Excel (.xlsx) tính toán tự động Chương 01–16 & Phụ lục A–C (53 sheet)",
+        playUrl: "https://play.google.com/store/books/details?id=qGgyEgAAQBAJ",
+        summaryEn: "275-page industrial polymer monograph covering wood adhesives, plastic bonding cements, and mold-release agents, supported by a 17-workbook (53-sheet) Excel calculation suite.",
+        summaryVi: "Chuyên khảo 275 trang gồm 7 Phần – 16 Chương về tổng hợp keo gỗ, keo nhựa và chất tách tháo khuôn bê tông/composite/cao su kèm bộ 17 file Excel (53 bảng tính)."
+      },
+      {
+        id: "vi-sbvl",
+        edition: "vi",
+        featuredRank: 19,
+        category: "mechanics",
+        theme: "navy",
+        iconType: "compass",
+        title: "Lý thuyết và Bài tập Sức bền Vật liệu",
+        subtitle: "Giáo trình & Bài giải Đại học Kỹ thuật — Kéo nén, Xoắn, Uốn phẳng, Trạng thái Ứng suất, Ổn định Thanh & Tải trọng Động",
+        authors: "Ks. Huỳnh Đức Nhã • ThS. Nguyễn Tiến Hưng",
+        year: 2026,
+        pages: 480,
+        series: "Tủ Sách Kỹ Thuật Bách Khoa & Xây Dựng",
+        structure: "3 Phần • 15 Chương • 3 Phụ lục A–C • 169 Ví dụ mẫu • 52 Bài tự luận • 200 Câu trắc nghiệm • 600 Hình vẽ kỹ thuật",
+        standards: ["ISO 80000-2", "University Engineering Curriculum Standard"],
+        bisac: ["TEC009070", "TEC009020", "TEC021000", "EDU029080"],
+        excelSuite: "Tài liệu tra cứu đặc trưng hình học mặt cắt & kiểm tra bền tự động",
+        playUrl: "",
+        summaryEn: "480-page university textbook on Mechanics of Materials featuring 600 precision technical figures, 169 worked examples, 52 essay problems, 200 multiple-choice items, and 5 course projects.",
+        summaryVi: "Giáo trình toàn diện 480 trang với 600 hình vẽ kỹ thuật chuẩn xác, 169 ví dụ giải mẫu từng bước, 52 bài tập tự luận, 200 câu trắc nghiệm phân tầng, 5 đồ án môn học và 4 đề thi mẫu."
+      },
+      {
+        id: "vi-chkc1",
+        edition: "vi",
+        featuredRank: 20,
+        category: "mechanics",
+        theme: "teal",
+        iconType: "compass",
+        title: "Lý thuyết và Bài tập Cơ học Kết cấu 1 (Hệ kết cấu thanh tĩnh định)",
+        subtitle: "Phân tích Cấu tạo Hình học, Dầm – Khung – Vòm ba khớp, Dàn phẳng và Đường ảnh hưởng Hệ tĩnh định",
+        authors: "Ks. Huỳnh Đức Nhã • ThS. Nguyễn Tiến Hưng",
+        year: 2026,
+        pages: 262,
+        series: "Tủ Sách Kỹ Thuật Bách Khoa & Xây Dựng",
+        structure: "6 Chương • 38 Chứng minh công thức gốc • 115 Ví dụ mẫu • 78 Bài tập (193 bài giải chi tiết) • 394 Hình kỹ thuật",
+        standards: ["ISO 80000-2", "Structural Engineering University Standard"],
+        bisac: ["TEC009020", "TEC005000", "TEC009070", "EDU029080"],
+        excelSuite: "Tài liệu tính toán nội lực & đường ảnh hưởng hệ thanh tĩnh định",
+        playUrl: "",
+        summaryEn: "Volume 1 (262 pages) on statically determinate structures with 38 fundamental derivations, 193 solved examples and exercises, and 394 technical diagrams.",
+        summaryVi: "Tập 1 (262 trang) về hệ kết cấu thanh tĩnh định với 38 chứng minh công thức gốc, 115 ví dụ mẫu, 78 bài tập giải chi tiết và 394 hình vẽ biểu đồ nội lực chuẩn thớ căng."
+      },
+      {
+        id: "vi-chkc2",
+        edition: "vi",
+        featuredRank: 21,
+        category: "mechanics",
+        theme: "slate",
+        iconType: "compass",
+        title: "Lý thuyết và Bài tập Cơ học Kết cấu 2 (Hệ siêu tĩnh)",
+        subtitle: "Phương pháp Lực, Phương pháp Chuyển vị, Phân phối Mômen Cross, Ma trận Độ cứng & Đường ảnh hưởng Hệ siêu tĩnh",
+        authors: "Ks. Huỳnh Đức Nhã • ThS. Nguyễn Tiến Hưng",
+        year: 2026,
+        pages: 230,
+        series: "Tủ Sách Kỹ Thuật Bách Khoa & Xây Dựng",
+        structure: "3 Phần • 10 Chương • 3 Phụ lục • 72 Ví dụ mẫu • 45 Bài tự luận • 108 Câu trắc nghiệm • 4 Đồ án & 4 Đề thi • 329 Hình",
+        standards: ["ISO 80000-2", "Structural Engineering University Standard"],
+        bisac: ["TEC009020", "TEC005000", "TEC009070", "EDU029080"],
+        excelSuite: "Tài liệu giải hệ siêu tĩnh & phương pháp ma trận độ cứng",
+        playUrl: "",
+        summaryEn: "Volume 2 (230 pages) covering statically indeterminate structures via Force, Displacement, Moment Distribution, and Matrix Stiffness methods with 329 technical figures.",
+        summaryVi: "Tập 2 (230 trang) về hệ kết cấu siêu tĩnh theo Phương pháp Lực, Phương pháp Chuyển vị, Cross và Ma trận độ cứng kèm 72 ví dụ, 45 bài tự luận, 108 câu trắc nghiệm và 329 hình kỹ thuật."
+      }
+    ];
+
+    const CATEGORIES = [
+      { id: "all", en: "All Disciplines", vi: "Tất cả chuyên ngành" },
+      { id: "concrete", en: "Concrete, Precast & Flooring", vi: "Bê tông, Đúc sẵn & Sàn" },
+      { id: "chemicals", en: "Construction Chemicals, Coatings & Adhesives", vi: "Hóa chất XD, Sơn, Keo & Phân bón" },
+      { id: "pavement", en: "Asphalt Pavement & Soil Stabilization", vi: "Bê tông nhựa & Hóa rắn đất" },
+      { id: "ceramics", en: "Ceramics & Cement Grinding", vi: "Gạch gốm & Nghiền xi măng" },
+      { id: "mechanics", en: "Solid & Structural Mechanics", vi: "Sức bền & Cơ học kết cấu" }
+    ];
+
+    const UI_STRINGS = {
+      en: {
+        brandSubtitle: "Engineering Author & Monograph Series",
+        navOverview: "Overview",
+        navCatalog: "Publications (21)",
+        navExcel: "Companion Excel Suites",
+        navStandards: "Standards",
+        navAuthors: "About Authors",
+        headerCtaExcel: "Claim Excel Suite",
+        heroBadge: "OFFICIAL AMAZON KDP & GOOGLE PLAY BOOKS AUTHOR PORTAL",
+        heroTitle: "Industrial Formulation, Civil Infrastructure & Materials Science Monographs",
+        heroSubtitle: "Authored by <strong class=\"text-white font-semibold\">Huynh Duc Nha, B.Eng.</strong> and <strong class=\"text-white font-semibold\">Nguyen Tien Hung, M.Eng. / Ph.D.</strong> — bridging rigorous chemical thermodynamics, structural mechanics, and plant-scale manufacturing under full North American (<span class=\"text-amber-300\">ASTM, ACI, AASHTO, PCI</span>) and European (<span class=\"text-amber-300\">BS EN, Eurocode, ISO</span>) standards.",
+        heroBtnCatalog: "Explore 12 KDP English Editions",
+        heroBtnBonus: "Request Companion Excel Workbooks",
+        statEnLabel: "English KDP Monographs",
+        statPagesLabel: "English Technical Pages",
+        statTotalLabel: "Total Published Volumes",
+        statUnitsLabel: "Dual-Unit Engineering Precision",
+        featuredShelfLabel: "Flagship International Editions",
+        heroShelfCaption: "Click any cover to inspect chapters, tables & standards",
+        heroViewAllLink: "Full Catalog",
+        catalogEyebrow: "COMPLETE MONOGRAPH & TEXTBOOK LIBRARY",
+        catalogHeading: "Published Technical Works & KDP Editions",
+        catalogDesc: "Filter by language edition, engineering discipline, or technical standard (ASTM, ACI, AASHTO, BS EN, Eurocode, ISO) to inspect full book specifications.",
+        edTabEn: "English KDP (12)",
+        edTabVi: "Vietnamese Editions (9)",
+        edTabAll: "All Volumes (21)",
+        searchPlaceholder: "Search by title, PCE, Superpave, precast, waterproofing, ASTM, Eurocode, BISAC...",
+        sortLabel: "Sort by:",
+        sortFeatured: "Featured Series Order",
+        sortPages: "Page Count (High \u2192 Low)",
+        sortTitle: "Title (A \u2192 Z)",
+        emptyTitle: "No matching publications found",
+        emptyDesc: "Try clearing your search keyword or switching to All Volumes.",
+        emptyResetBtn: "Reset All Filters",
+        excelEyebrow: "EXCLUSIVE READER ENGINEERING BONUS",
+        excelHeading: "Complimentary Automated Excel (.xlsx) Calculation Suites",
+        excelDesc: "Every technical monograph is backed by plant-ready Microsoft Excel calculation workbooks featuring dynamic live formulas, <strong class=\"text-white\">ISO 80000-2 &amp; IUPAC</strong> mathematical/chemical notation, highlighted input/output cells, and A4 landscape print-ready engineering sheets.",
+        step1Title: "Select Your Purchased Monograph",
+        step1Desc: "Choose your Kindle eBook, KDP Paperback, or Google Play Books edition in the generator.",
+        step2Title: "Send Automated Verification Request",
+        step2Desc: "Click WhatsApp or copy the pre-formatted request with your Amazon Order ID or receipt screenshot.",
+        step3Title: "Receive Full Chapter-by-Chapter Workbooks",
+        step3Desc: "Direct delivery via WhatsApp (+84 943 943 552 / +84 943 943 542) or Zalo (0943 943 552).",
+        formTitle: "Reader Companion Workbook Request",
+        formSubtitle: "Generates an instant verification message for WhatsApp or Zalo",
+        labelBookSelect: "1. Select Book Title",
+        labelPlatform: "2. Edition / Marketplace",
+        labelOrder: "3. Order ID / Reference (Optional)",
+        labelReader: "4. Your Name & Delivery Email (Optional)",
+        labelPreview: "Generated Request Message",
+        btnWaPrimary: "Send via WhatsApp (+84 943 943 552)",
+        btnCopyClaim: "Copy Request Message",
+        responseSla: "Typical verification response: within 24h",
+        stdEyebrow: "EDITORIAL & TECHNICAL RIGOR",
+        stdHeading: "Four-Pillar International Engineering Publishing Standard",
+        stdDesc: "Every international KDP and EPUB 3 volume is engineered from the ground up for practicing engineers, plant managers, QA/QC laboratories, and university researchers worldwide.",
+        p1Title: "Dual US Customary (SI) Units",
+        p2Title: "ASTM, ACI & BS EN / Eurocode",
+        p3Title: "ISO 80000-2 & IUPAC Notation",
+        p4Title: "Plant-Scale Master Batches",
+        authorsEyebrow: "AUTHOR BIOGRAPHIES",
+        authorsHeading: "About the Authors",
+        author1Role: "Lead Author & Series Editor",
+        author1Creds: "Civil, Materials & Industrial Chemical Engineering Specialist",
+        author1Bio1: "<strong>Huynh Duc Nha</strong> is an engineering author and technical specialist focusing on concrete technology, precast structural manufacturing, silicate &amp; polymer construction chemicals, cement grinding aids, industrial coatings, and pavement materials.",
+        author1Bio2: "Across 21 comprehensive technical monographs and university textbooks—including 12 international English editions harmonized with ASTM, ACI, AASHTO, BS EN, and Eurocode standards—his work equips factory engineers, laboratory directors, and civil contractors with reproducible mix designs, industrial formulations, and automated spreadsheet engineering tools.",
+        author2Role: "Co-Author & Academic Collaborator",
+        author2Creds: "Structural Mechanics, Pavement & Materials Engineering",
+        author2Bio1: "<strong>Nguyen Tien Hung</strong> collaborates across the monograph and university textbook series in analytical mechanics of materials, statically determinate and indeterminate structural analysis, Superpave &amp; Marshall hot mix asphalt technology, chemical soil stabilization, and recycled/geopolymer concrete systems.",
+        author2Bio2: "His contributions emphasize rigorous mathematical derivations under ISO 80000-2 conventions, step-by-step worked engineering problems, finite-element and structural verification workflows, and experimental quality control protocols.",
+        btnSpecs: "Specs & Standards",
+        btnClaimExcel: "Claim Excel",
+        pagesUnit: "pages",
+        edBadgeEn: "International English (KDP)",
+        edBadgeVi: "Vietnamese Monograph"
+      },
+      vi: {
+        brandSubtitle: "Cổng Thông Tin Tác Giả & Tủ Sách Kỹ Thuật Quốc Tế",
+        navOverview: "Tổng quan",
+        navCatalog: "Tác phẩm (21)",
+        navExcel: "Nhận Bộ Excel Kèm Sách",
+        navStandards: "Quy chuẩn Chế bản",
+        navAuthors: "Về Tác giả",
+        headerCtaExcel: "Nhận Bộ Excel",
+        heroBadge: "TRANG TÁC GIẢ CHÍNH THỨC AMAZON KDP & GOOGLE PLAY BOOKS",
+        heroTitle: "Hệ Thống Chuyên Khảo Công Nghệ Vật Liệu, Hóa Chất Xây Dựng & Kết Cấu Hạ Tầng",
+        heroSubtitle: "Biên soạn bởi <strong class=\"text-white font-semibold\">Ks. Huỳnh Đức Nhã (B.Eng.)</strong> và <strong class=\"text-white font-semibold\">TS./ThS. Nguyễn Tiến Hưng</strong> — kết nối cơ sở hóa lý, cơ học kết cấu và đơn phối liệu sản xuất quy mô nhà máy theo hệ tiêu chuẩn Hoa Kỳ (<span class=\"text-amber-300\">ASTM, ACI, AASHTO, PCI</span>) và Châu Âu (<span class=\"text-amber-300\">BS EN, Eurocode, ISO</span>).",
+        heroBtnCatalog: "Xem 12 Ấn bản Tiếng Anh KDP",
+        heroBtnBonus: "Nhận Bộ File Excel Tính Toán",
+        statEnLabel: "Ấn bản Tiếng Anh Quốc tế",
+        statPagesLabel: "Trang Chuyên khảo Tiếng Anh",
+        statTotalLabel: "Tổng số Đầu sách Đã biên soạn",
+        statUnitsLabel: "Hệ đơn vị kép Hoa Kỳ (SI)",
+        featuredShelfLabel: "Ấn phẩm Quốc tế Tiêu biểu",
+        heroShelfCaption: "Bấm vào bìa sách bất kỳ để xem cấu trúc chương, bảng biểu & tiêu chuẩn",
+        heroViewAllLink: "Xem trọn bộ",
+        catalogEyebrow: "THƯ VIỆN CHUYÊN KHẢO & GIÁO TRÌNH ĐẠI HỌC",
+        catalogHeading: "Danh Mục Ấn Phẩm Kỹ Thuật Quốc Tế (KDP) & Tiếng Việt",
+        catalogDesc: "Lọc theo ngôn ngữ xuất bản, lĩnh vực chuyên môn hoặc từ khóa tiêu chuẩn (ASTM, ACI, AASHTO, BS EN, Eurocode, ISO) để tra cứu chi tiết từng cuốn.",
+        edTabEn: "Tiếng Anh KDP (12)",
+        edTabVi: "Ấn bản Tiếng Việt (9)",
+        edTabAll: "Tất cả Sách (21)",
+        searchPlaceholder: "Tìm theo tên sách, PCE, bê tông nhựa, đúc sẵn, chống thấm, ASTM, Eurocode...",
+        sortLabel: "Sắp xếp:",
+        sortFeatured: "Thứ tự Tiêu biểu",
+        sortPages: "Số trang (Cao \u2192 Thấp)",
+        sortTitle: "Tên sách (A \u2192 Z)",
+        emptyTitle: "Không tìm thấy ấn phẩm phù hợp",
+        emptyDesc: "Hãy xóa từ khóa tìm kiếm hoặc chuyển sang chế độ Tất cả Sách.",
+        emptyResetBtn: "Đặt lại Bộ lọc",
+        excelEyebrow: "QUÀ TẶNG ĐỘC QUYỀN KÈM THEO SÁCH",
+        excelHeading: "Cổng Nhận Bộ File Excel (.xlsx) Tính Toán Tự Động Chuẩn Nhà Xuất Bản",
+        excelDesc: "Mỗi chuyên khảo kỹ thuật đều đi kèm bộ bảng tính Microsoft Excel công thức động theo từng chương, chuẩn hóa ký hiệu toán – hóa học <strong class=\"text-white\">ISO 80000-2 &amp; IUPAC</strong>, tách biệt màu ô nhập liệu / ô kết quả và căn trang in ngang A4 sẵn sàng dùng ngay tại nhà máy.",
+        step1Title: "Chọn Đầu Sách Bạn Đã Sở Hữu",
+        step1Desc: "Chọn ấn bản Kindle eBook, sách giấy KDP Paperback hoặc Google Play Books trong biểu mẫu.",
+        step2Title: "Gửi Tin Nhắn Xác Nhận Tự Động",
+        step2Desc: "Nhấn gửi trực tiếp qua WhatsApp hoặc sao chép tin nhắn kèm mã đơn hàng / ảnh chụp biên lai.",
+        step3Title: "Nhận Trọn Bộ File Excel Theo Chương",
+        step3Desc: "Bàn giao nhanh qua WhatsApp (+84 943 943 552 / +84 943 943 542) hoặc Zalo (0943 943 552).",
+        formTitle: "Tạo Phiếu Nhận Bộ File Excel Kèm Sách",
+        formSubtitle: "Tự động soạn nội dung nhắn tin xác nhận qua WhatsApp hoặc Zalo",
+        labelBookSelect: "1. Chọn Tên Sách",
+        labelPlatform: "2. Nền tảng / Ấn bản đã mua",
+        labelOrder: "3. Mã đơn hàng / Ghi chú (Không bắt buộc)",
+        labelReader: "4. Họ tên & Email nhận file (Không bắt buộc)",
+        labelPreview: "Nội dung tin nhắn tạo tự động",
+        btnWaPrimary: "Gửi qua WhatsApp (+84 943 943 552)",
+        btnCopyClaim: "Sao chép Nội dung Tin nhắn",
+        responseSla: "Thời gian phản hồi & gửi file thông thường: trong vòng 24 giờ",
+        stdEyebrow: "CHUẨN MỰC BIÊN SOẠN & CHẾ BẢN QUỐC TẾ",
+        stdHeading: "Bốn Trụ Cột Chất Lượng Của Tủ Sách Kỹ Thuật Quốc Tế",
+        stdDesc: "Mỗi ấn bản tiếng Anh trên Amazon KDP và Google Play Books được chuẩn hóa toàn diện cho kỹ sư nhà máy, giám đốc QA/QC, nhà thầu và giảng viên – sinh viên quốc tế.",
+        p1Title: "Hệ Đơn Vị Kép US Customary (SI)",
+        p2Title: "Chuẩn Hóa ASTM, ACI & BS EN",
+        p3Title: "Toán – Hóa Chuẩn ISO 80000-2 & IUPAC",
+        p4Title: "Đơn Phối Liệu Thực Chiến Nhà Máy",
+        authorsEyebrow: "HỒ SƠ TÁC GIẢ",
+        authorsHeading: "Giới Thiệu Tác Giả Biên Soạn",
+        author1Role: "Tác giả Chính & Chủ biên Tủ sách",
+        author1Creds: "Chuyên gia Kỹ thuật Xây dựng, Vật liệu & Hóa chất Công nghiệp",
+        author1Bio1: "<strong>Ks. Huỳnh Đức Nhã (Huynh Duc Nha, B.Eng.)</strong> là tác giả sách kỹ thuật và chuyên gia chuyên sâu trong lĩnh vực công nghệ bê tông, cấu kiện đúc sẵn dự ứng lực, hóa chất xây dựng gốc silicat – polymer, chất trợ nghiền xi măng, công nghệ sơn – keo dán và vật liệu mặt đường.",
+        author1Bio2: "Với 21 đầu sách chuyên khảo và giáo trình đại học (trong đó có 12 ấn bản tiếng Anh quốc tế chuẩn hóa 100% theo ASTM, ACI, AASHTO, BS EN và Eurocode), các công trình của ông cung cấp hệ thống đơn phối liệu mẻ chuẩn, quy trình QA/QC và bộ công cụ Excel tính toán tự động cho nhà máy.",
+        author2Role: "Đồng Tác giả & Cộng tác Học thuật",
+        author2Creds: "Chuyên gia Cơ học Kết cấu, Công trình Giao thông & Vật liệu",
+        author2Bio1: "<strong>TS./ThS. Nguyễn Tiến Hưng (Nguyen Tien Hung, M.Eng. / Ph.D.)</strong> đồng biên soạn chuỗi chuyên khảo và giáo trình về sức bền vật liệu, cơ học kết cấu hệ tĩnh định – siêu tĩnh, công nghệ bê tông nhựa nóng Superpave/Marshall, hóa rắn đất bằng phụ gia và bê tông xanh tái chế.",
+        author2Bio2: "Các đóng góp học thuật của ông tập trung vào hệ thống chứng minh công thức chuẩn ISO 80000-2, bài toán ví dụ thực tế giải chi tiết từng bước và quy trình kiểm định chất lượng thực nghiệm.",
+        btnSpecs: "Thông số & Tiêu chuẩn",
+        btnClaimExcel: "Nhận Bộ Excel",
+        pagesUnit: "trang",
+        edBadgeEn: "Ấn bản Tiếng Anh (KDP)",
+        edBadgeVi: "Chuyên khảo Tiếng Việt"
+      }
+    };
+
+    const state = {
+      lang: "en",
+      editionFilter: "en",
+      categoryFilter: "all",
+      searchQuery: "",
+      sortBy: "featured",
+      selectedBookId: "en-concrete-pce",
+      toolkitTab: "sites"
+    };
+
+    function loadSavedLanguage() {
+      try {
+        const saved = localStorage.getItem("hdn_author_site_lang");
+        if (saved === "en" || saved === "vi") {
+          state.lang = saved;
+        }
+      } catch (err) {
+        // Ignore storage errors inside restricted iframes
+      }
+    }
+
+    function saveLanguage(lang) {
+      try {
+        localStorage.setItem("hdn_author_site_lang", lang);
+      } catch (err) {
+        // Ignore storage errors inside restricted iframes
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function wrapCoverTitle(title, maxCharsPerLine, maxLines) {
+      const words = String(title || "").split(/\s+/);
+      const lines = [];
+      let current = "";
+      for (let i = 0; i < words.length; i++) {
+        const candidate = current ? current + " " + words[i] : words[i];
+        if (candidate.length <= maxCharsPerLine) {
+          current = candidate;
+        } else {
+          if (current) lines.push(current);
+          current = words[i];
+          if (lines.length === maxLines - 1) {
+            const rest = [current].concat(words.slice(i + 1)).join(" ");
+            lines.push(rest.length > maxCharsPerLine ? rest.slice(0, maxCharsPerLine - 1) + "…" : rest);
+            return lines;
+          }
+        }
+      }
+      if (current && lines.length < maxLines) lines.push(current);
+      return lines;
+    }
+
+    function getCoverPalette(theme) {
+      const palettes = {
+        navy: { bg1: "#142F4E", bg2: "#09192C", band: "#0F5C6E", accent: "#F59E0B" },
+        teal: { bg1: "#0F5C6E", bg2: "#083344", band: "#142F4E", accent: "#FBBF24" },
+        terracotta: { bg1: "#7C2D12", bg2: "#431407", band: "#142F4E", accent: "#FBBF24" },
+        slate: { bg1: "#1E293B", bg2: "#0F172A", band: "#0F5C6E", accent: "#F59E0B" }
+      };
+      return palettes[theme] || palettes.navy;
+    }
+
+    function getCoverEmblemSvg(iconType, accent) {
+      if (iconType === "flask") {
+        return `<polygon points="100,152 118,162 118,182 100,192 82,182 82,162" fill="none" stroke="${accent}" stroke-width="1.6" opacity="0.85"/>
+                <circle cx="100" cy="172" r="6" fill="none" stroke="${accent}" stroke-width="1.4" opacity="0.85"/>`;
+      }
+      if (iconType === "road") {
+        return `<path d="M72 192 L92 152 M128 192 L108 152 M100 155 L100 163 M100 170 L100 178 M100 184 L100 192" stroke="${accent}" stroke-width="1.7" fill="none" opacity="0.85"/>`;
+      }
+      if (iconType === "bridge") {
+        return `<path d="M68 186 L132 186 M74 166 Q100 186 126 166 M74 166 L74 186 M100 176 L100 186 M126 166 L126 186" stroke="${accent}" stroke-width="1.6" fill="none" opacity="0.85"/>`;
+      }
+      if (iconType === "grid" || iconType === "gem") {
+        return `<rect x="82" y="154" width="36" height="36" rx="3" transform="rotate(45 100 172)" fill="none" stroke="${accent}" stroke-width="1.6" opacity="0.85"/>
+                <circle cx="100" cy="172" r="5" fill="${accent}" opacity="0.5"/>`;
+      }
+      if (iconType === "cog") {
+        return `<circle cx="100" cy="172" r="15" fill="none" stroke="${accent}" stroke-width="1.6" stroke-dasharray="5 3" opacity="0.9"/>
+                <circle cx="100" cy="172" r="6" fill="none" stroke="${accent}" stroke-width="1.5" opacity="0.9"/>`;
+      }
+      if (iconType === "compass") {
+        return `<circle cx="100" cy="172" r="15" fill="none" stroke="${accent}" stroke-width="1.5" opacity="0.85"/>
+                <line x1="80" y1="172" x2="120" y2="172" stroke="${accent}" stroke-width="1.2" opacity="0.75"/>
+                <line x1="100" y1="152" x2="100" y2="192" stroke="${accent}" stroke-width="1.2" opacity="0.75"/>`;
+      }
+      return `<polygon points="100,150 122,162 122,184 100,196 78,184 78,162" fill="none" stroke="${accent}" stroke-width="1.6" opacity="0.85"/>
+              <polyline points="78,162 100,174 122,162" fill="none" stroke="${accent}" stroke-width="1.3" opacity="0.75"/>
+              <line x1="100" y1="174" x2="100" y2="196" stroke="${accent}" stroke-width="1.3" opacity="0.75"/>`;
+    }
+
+    function renderBookCoverSvg(book, compact) {
+      const pal = getCoverPalette(book.theme);
+      const lines = wrapCoverTitle(book.title, 22, 4);
+      const gradId = "cov-grad-" + book.id + (compact ? "-sm" : "-lg");
+      const badgeStd = book.edition === "en" ? "ASTM • ACI • BS EN • ISO" : "19 × 27 CM • ISO 80000-2";
+      const authorShort = book.edition === "en" ? "HUYNH DUC NHA • NGUYEN TIEN HUNG" : "KS. HUỲNH ĐỨC NHÃ • NGUYỄN TIẾN HƯNG";
+      const titleSvg = lines.map(function(ln, idx) {
+        const y = 66 + idx * 17;
+        return `<text x="103" y="${y}" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" font-size="11.5">${escapeHtml(ln)}</text>`;
+      }).join("");
+
+      return `
+        <svg viewBox="0 0 200 284" class="w-full h-auto rounded-lg select-none" role="img" aria-label="${escapeHtml(book.title)}">
+          <defs>
+            <linearGradient id="${gradId}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="${pal.bg1}"/>
+              <stop offset="100%" stop-color="${pal.bg2}"/>
+            </linearGradient>
+          </defs>
+          <!-- Page Block Right Edge -->
+          <rect x="190" y="6" width="6" height="272" rx="1" fill="#E2E8F0"/>
+          <rect x="192" y="6" width="2" height="272" fill="#CBD5E1"/>
+          <!-- Main Hardcover Board -->
+          <rect x="6" y="2" width="186" height="280" rx="5" fill="url(#${gradId})" stroke="${pal.accent}" stroke-opacity="0.45" stroke-width="1"/>
+          <!-- Spine Groove -->
+          <rect x="6" y="2" width="11" height="280" rx="3" fill="#060F1D" fill-opacity="0.45"/>
+          <line x1="17" y1="2" x2="17" y2="282" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1"/>
+          <!-- Top Imprint Ribbon -->
+          <rect x="25" y="16" width="156" height="18" rx="2" fill="${pal.band}" fill-opacity="0.85"/>
+          <text x="103" y="28" text-anchor="middle" fill="${pal.accent}" font-family="Inter, sans-serif" font-weight="700" font-size="6.8" letter-spacing="0.8">ENGINEERING MONOGRAPH</text>
+          <line x1="25" y1="42" x2="181" y2="42" stroke="${pal.accent}" stroke-width="1.2" stroke-opacity="0.85"/>
+          <!-- Book Title -->
+          ${titleSvg}
+          <!-- Divider & Technical Emblem -->
+          <line x1="45" y1="138" x2="161" y2="138" stroke="${pal.accent}" stroke-width="0.9" stroke-opacity="0.65"/>
+          ${getCoverEmblemSvg(book.iconType, pal.accent)}
+          <!-- Pages Pill -->
+          <rect x="68" y="206" width="70" height="16" rx="8" fill="#FFFFFF" fill-opacity="0.1" stroke="${pal.accent}" stroke-opacity="0.45" stroke-width="0.8"/>
+          <text x="103" y="217" text-anchor="middle" fill="#F8FAFC" font-family="Inter, sans-serif" font-weight="600" font-size="7.5">${book.pages} PAGES</text>
+          <!-- Bottom Standards & Authors -->
+          <rect x="17" y="234" width="175" height="48" fill="#050D1A" fill-opacity="0.55"/>
+          <line x1="17" y1="234" x2="192" y2="234" stroke="${pal.accent}" stroke-width="1" stroke-opacity="0.75"/>
+          <text x="104" y="250" text-anchor="middle" fill="${pal.accent}" font-family="Inter, sans-serif" font-weight="700" font-size="6.8" letter-spacing="0.5">${escapeHtml(badgeStd)}</text>
+          <text x="104" y="266" text-anchor="middle" fill="#E2E8F0" font-family="Inter, sans-serif" font-weight="600" font-size="6.3">${escapeHtml(authorShort)}</text>
+        </svg>
+      `;
+    }
+
+    function renderHeroFeaturedBooks() {
+      const container = document.getElementById("hero-featured-books");
+      const featuredIds = ["en-concrete-pce", "en-construction-chemicals", "en-hma"];
+      const html = featuredIds.map(function(id) {
+        const b = BOOKS.find(function(item) { return item.id === id; });
+        if (!b) return "";
+        return `
+          <button type="button" onclick="openBookModal('${b.id}')" class="group text-left focus:outline-none">
+            <div class="book-3d-wrap">
+              ${renderBookCoverSvg(b, true)}
+            </div>
+            <div class="mt-2 text-[11px] font-medium text-slate-200 line-clamp-2 group-hover:text-amber-300 transition leading-snug">
+              ${escapeHtml(b.title)}
+            </div>
+          </button>
+        `;
+      }).join("");
+      container.innerHTML = html;
+    }
+
+    function renderCategoryPills() {
+      const container = document.getElementById("category-pills");
+      container.innerHTML = CATEGORIES.map(function(cat) {
+        const active = state.categoryFilter === cat.id;
+        const label = state.lang === "vi" ? cat.vi : cat.en;
+        const cls = active
+          ? "bg-[#0F5C6E] text-white border-[#0F5C6E] shadow-sm"
+          : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100";
+        return `<button type="button" onclick="setCategoryFilter('${cat.id}')" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${cls}">${escapeHtml(label)}</button>`;
+      }).join("");
+    }
+
+    function getFilteredBooks() {
+      const q = state.searchQuery.trim().toLowerCase();
+      const filtered = BOOKS.filter(function(b) {
+        if (state.editionFilter !== "all" && b.edition !== state.editionFilter) return false;
+        if (state.categoryFilter !== "all" && b.category !== state.categoryFilter) return false;
+        if (q) {
+          const hay = [
+            b.title,
+            b.subtitle,
+            b.authors,
+            b.series,
+            b.structure,
+            b.standards.join(" "),
+            b.bisac.join(" "),
+            b.summaryEn,
+            b.summaryVi
+          ].join(" ").toLowerCase();
+          if (hay.indexOf(q) === -1) return false;
+        }
+        return true;
+      });
+
+      filtered.sort(function(a, b) {
+        if (state.sortBy === "pages-desc") return b.pages - a.pages;
+        if (state.sortBy === "title-asc") return a.title.localeCompare(b.title);
+        return a.featuredRank - b.featuredRank;
+      });
+      return filtered;
+    }
+
+    function renderBooksGrid() {
+      const grid = document.getElementById("books-grid");
+      const emptyState = document.getElementById("books-empty-state");
+      const summaryEl = document.getElementById("catalog-result-summary");
+      const clearBtn = document.getElementById("clear-search-btn");
+      const ui = UI_STRINGS[state.lang];
+
+      clearBtn.classList.toggle("hidden", !state.searchQuery);
+
+      const list = getFilteredBooks();
+      const totalPages = list.reduce(function(acc, item) { return acc + item.pages; }, 0);
+      summaryEl.textContent = state.lang === "vi"
+        ? "Hiển thị " + list.length + " đầu sách (" + totalPages.toLocaleString("en-US") + " trang)"
+        : "Showing " + list.length + " volumes (" + totalPages.toLocaleString("en-US") + " pages)";
+
+      if (list.length === 0) {
+        grid.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        return;
+      }
+      emptyState.classList.add("hidden");
+
+      grid.innerHTML = list.map(function(b) {
+        const summary = state.lang === "vi" ? b.summaryVi : b.summaryEn;
+        const edBadge = b.edition === "en" ? ui.edBadgeEn : ui.edBadgeVi;
+        const edCls = b.edition === "en"
+          ? "bg-amber-50 text-amber-900 border-amber-200"
+          : "bg-teal-50 text-teal-900 border-teal-200";
+        const stdPills = b.standards.slice(0, 3).map(function(st) {
+          return `<span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-medium">${escapeHtml(st)}</span>`;
+        }).join("");
+
+        const liveLinkHtml = b.playUrl
+          ? `<a href="${escapeHtml(b.playUrl)}" target="_blank" rel="noopener noreferrer" title="Google Play Books" class="inline-flex items-center justify-center p-2 rounded-lg border border-slate-200 text-slate-600 hover:text-[#0F5C6E] hover:border-[#0F5C6E] transition">
+               <i data-lucide="external-link" class="w-4 h-4"></i>
+             </a>`
+          : "";
+
+        return `
+          <article class="group bg-white rounded-2xl border border-slate-200 hover:border-[#142F4E]/40 shadow-sm hover:shadow-md transition flex flex-col justify-between p-5">
+            <div>
+              <div class="flex gap-4 items-start">
+                <button type="button" onclick="openBookModal('${b.id}')" class="w-28 sm:w-32 shrink-0 focus:outline-none">
+                  <div class="book-3d-wrap">
+                    ${renderBookCoverSvg(b, false)}
+                  </div>
+                </button>
+                <div class="flex-1 min-w-0">
+                  <div class="flex flex-wrap items-center gap-1.5 mb-2">
+                    <span class="px-2 py-0.5 rounded-md border text-[10px] font-bold uppercase tracking-wide ${edCls}">${escapeHtml(edBadge)}</span>
+                    <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-semibold">${b.pages} ${escapeHtml(ui.pagesUnit)}</span>
+                  </div>
+                  <button type="button" onclick="openBookModal('${b.id}')" class="text-left focus:outline-none">
+                    <h3 class="font-editorial font-bold text-base text-[#142F4E] group-hover:text-[#0F5C6E] transition leading-snug line-clamp-3">
+                      ${escapeHtml(b.title)}
+                    </h3>
+                  </button>
+                  <p class="text-xs text-slate-500 mt-1.5 font-medium">${escapeHtml(b.authors)}</p>
+                </div>
+              </div>
+
+              <p class="text-xs sm:text-sm text-slate-600 mt-4 leading-relaxed line-clamp-3">
+                ${escapeHtml(summary)}
+              </p>
+
+              <div class="flex flex-wrap gap-1.5 mt-3">
+                ${stdPills}
+              </div>
+            </div>
+
+            <div class="mt-5 pt-3.5 border-t border-slate-100 flex items-center gap-2">
+              <button type="button" onclick="openBookModal('${b.id}')" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition">
+                <i data-lucide="book-open-check" class="w-3.5 h-3.5 text-[#142F4E]"></i>
+                <span>${escapeHtml(ui.btnSpecs)}</span>
+              </button>
+              <button type="button" onclick="selectBookForExcel('${b.id}')" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#142F4E] hover:bg-[#0F5C6E] text-white text-xs font-semibold transition">
+                <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5 text-amber-400"></i>
+                <span>${escapeHtml(ui.btnClaimExcel)}</span>
+              </button>
+              ${liveLinkHtml}
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function populateBonusSelect() {
+      const select = document.getElementById("bonus-book-select");
+      const enGroup = BOOKS.filter(function(b) { return b.edition === "en"; });
+      const viGroup = BOOKS.filter(function(b) { return b.edition === "vi"; });
+
+      const enLabel = state.lang === "vi" ? "Ấn bản Tiếng Anh Quốc tế (Amazon KDP / Play Books)" : "International English Editions (Amazon KDP)";
+      const viLabel = state.lang === "vi" ? "Ấn bản Chuyên khảo & Giáo trình Tiếng Việt" : "Vietnamese Monographs & Textbooks";
+
+      select.innerHTML = `
+        <optgroup label="${escapeHtml(enLabel)}">
+          ${enGroup.map(function(b) {
+            return `<option value="${b.id}">${escapeHtml(b.title)} (${b.pages}p)</option>`;
+          }).join("")}
+        </optgroup>
+        <optgroup label="${escapeHtml(viLabel)}">
+          ${viGroup.map(function(b) {
+            return `<option value="${b.id}">${escapeHtml(b.title)} (${b.pages} tr.)</option>`;
+          }).join("")}
+        </optgroup>
+      `;
+      select.value = state.selectedBookId;
+    }
+
+    function updateBonusPreview() {
+      const select = document.getElementById("bonus-book-select");
+      if (select && select.value) {
+        state.selectedBookId = select.value;
+      }
+      const book = BOOKS.find(function(b) { return b.id === state.selectedBookId; }) || BOOKS[0];
+      const platform = document.getElementById("bonus-platform-select").value;
+      const orderRef = document.getElementById("bonus-order-input").value.trim();
+      const readerInfo = document.getElementById("bonus-reader-input").value.trim();
+
+      document.getElementById("selected-excel-badge").textContent = book.excelSuite;
+
+      let msg = "";
+      if (state.lang === "vi") {
+        msg = "Xin chào Tác giả Ks. Huỳnh Đức Nhã,\n"
+          + "Tôi đã mua sách: \"" + book.title + "\" (" + platform + ").\n"
+          + (orderRef ? "Mã đơn hàng / Tham chiếu: " + orderRef + "\n" : "")
+          + (readerInfo ? "Thông tin người nhận: " + readerInfo + "\n" : "")
+          + "Nhờ Tác giả gửi tặng bộ tài liệu kèm sách: " + book.excelSuite + ". Xin cảm ơn!";
+      } else {
+        msg = "Hello Author Huynh Duc Nha,\n"
+          + "I purchased \"" + book.title + "\" via " + platform + ".\n"
+          + (orderRef ? "Order Reference: " + orderRef + "\n" : "")
+          + (readerInfo ? "Reader / Delivery Email: " + readerInfo + "\n" : "")
+          + "Please send the companion engineering package: " + book.excelSuite + ". Thank you!";
+      }
+
+      document.getElementById("bonus-message-preview").value = msg;
+      const encoded = encodeURIComponent(msg);
+      document.getElementById("whatsapp-primary-link").href = "https://wa.me/84943943552?text=" + encoded;
+      document.getElementById("whatsapp-secondary-link").href = "https://wa.me/84943943542?text=" + encoded;
+    }
+
+    function selectBookForExcel(bookId) {
+      state.selectedBookId = bookId;
+      const select = document.getElementById("bonus-book-select");
+      if (select) select.value = bookId;
+      updateBonusPreview();
+      closeBookModal();
+      navToSection("excel-portal");
+      showToast(state.lang === "vi"
+        ? "Đã chọn sách trong biểu mẫu nhận Bộ Excel!"
+        : "Selected book in Companion Excel Request Generator!");
+    }
+
+    function openBookModal(bookId) {
+      const book = BOOKS.find(function(b) { return b.id === bookId; });
+      if (!book) return;
+      const modal = document.getElementById("book-modal");
+      const body = document.getElementById("book-modal-body");
+      document.getElementById("modal-series-badge").textContent = book.series;
+
+      const summary = state.lang === "vi" ? book.summaryVi : book.summaryEn;
+      const stdBadges = book.standards.map(function(s) {
+        return `<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800 text-xs font-semibold border border-slate-200">${escapeHtml(s)}</span>`;
+      }).join("");
+      const bisacBadges = book.bisac.map(function(c) {
+        return `<code class="px-2 py-0.5 rounded bg-amber-50 text-amber-900 border border-amber-200 text-xs font-semibold">${escapeHtml(c)}</code>`;
+      }).join(" ");
+
+      const playBtn = book.playUrl
+        ? `<a href="${escapeHtml(book.playUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold transition">
+             <i data-lucide="external-link" class="w-4 h-4"></i>
+             <span>${state.lang === "vi" ? "Xem trên Google Play Books" : "View on Google Play Books"}</span>
+           </a>`
+        : "";
+
+      body.innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-6 items-start">
+          <div class="sm:col-span-4 max-w-[210px] mx-auto sm:mx-0 w-full">
+            ${renderBookCoverSvg(book, false)}
+          </div>
+          <div class="sm:col-span-8 space-y-4">
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-md bg-[#142F4E] text-amber-300 text-xs font-semibold">${book.edition === "en" ? "International English Edition" : "Ấn bản Tiếng Việt"}</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-semibold">${book.pages} ${state.lang === "vi" ? "trang" : "Pages"} &bull; ${book.year}</span>
+            </div>
+
+            <h3 class="font-editorial font-bold text-xl sm:text-2xl text-[#142F4E] leading-snug">${escapeHtml(book.title)}</h3>
+            <p class="text-xs sm:text-sm text-[#0F5C6E] font-medium leading-relaxed">${escapeHtml(book.subtitle)}</p>
+            <p class="text-xs text-slate-500 font-semibold">${escapeHtml(book.authors)}</p>
+
+            <p class="text-sm text-slate-700 leading-relaxed pt-1">${escapeHtml(summary)}</p>
+
+            <div class="bg-slate-50 rounded-xl border border-slate-200 p-4 space-y-2.5 text-xs sm:text-sm">
+              <div><strong class="text-slate-900">${state.lang === "vi" ? "Cấu trúc & Quy mô:" : "Volume Architecture:"}</strong> <span class="text-slate-700">${escapeHtml(book.structure)}</span></div>
+              <div><strong class="text-slate-900">${state.lang === "vi" ? "Bộ công cụ kèm sách:" : "Companion Engineering Suite:"}</strong> <span class="text-[#9A3412] font-semibold">${escapeHtml(book.excelSuite)}</span></div>
+              <div><strong class="text-slate-900">BISAC:</strong> ${bisacBadges}</div>
+            </div>
+
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wide text-slate-500 mb-2">${state.lang === "vi" ? "Hệ tiêu chuẩn áp dụng" : "Governing Engineering Standards"}</div>
+              <div class="flex flex-wrap gap-1.5">${stdBadges}</div>
+            </div>
+
+            <div class="pt-3 flex flex-wrap gap-3">
+              <button type="button" onclick="selectBookForExcel('${book.id}')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#142F4E] hover:bg-[#0F5C6E] text-white text-xs sm:text-sm font-semibold shadow-sm transition">
+                <i data-lucide="file-spreadsheet" class="w-4 h-4 text-amber-400"></i>
+                <span>${state.lang === "vi" ? "Nhận Bộ File Excel Của Sách Này" : "Claim Companion Excel Suite"}</span>
+              </button>
+              ${playBtn}
+            </div>
+          </div>
+        </div>
+      `;
+
+      modal.classList.remove("hidden");
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function closeBookModal() {
+      document.getElementById("book-modal").classList.add("hidden");
+    }
+
+    function openToolkitModal() {
+      refreshKdpSnippets();
+      document.getElementById("toolkit-modal").classList.remove("hidden");
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function closeToolkitModal() {
+      document.getElementById("toolkit-modal").classList.add("hidden");
+    }
+
+    function switchToolkitTab(tab) {
+      state.toolkitTab = tab;
+      const sitesPanel = document.getElementById("tk-panel-sites");
+      const kdpPanel = document.getElementById("tk-panel-kdp");
+      const sitesBtn = document.getElementById("tk-tab-sites");
+      const kdpBtn = document.getElementById("tk-tab-kdp");
+
+      if (tab === "sites") {
+        sitesPanel.classList.remove("hidden");
+        kdpPanel.classList.add("hidden");
+        sitesBtn.className = "px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-semibold bg-white text-[#142F4E] border-t border-x border-slate-200";
+        kdpBtn.className = "px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900";
+      } else {
+        sitesPanel.classList.add("hidden");
+        kdpPanel.classList.remove("hidden");
+        kdpBtn.className = "px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-semibold bg-white text-[#142F4E] border-t border-x border-slate-200";
+        sitesBtn.className = "px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900";
+      }
+    }
+
+    function refreshKdpSnippets() {
+      const siteUrl = (document.getElementById("custom-sites-url").value || "").trim() || "https://sites.google.com/view/huynh-duc-nha";
+      const bioEn = [
+        "Huynh Duc Nha, B.Eng., is a civil, materials, and industrial chemical engineering author specializing in concrete mix design, polycarboxylate ether (PCE) admixtures, precast prestressed concrete structures, construction chemicals, industrial coatings, ceramic tile batch formulation, cement grinding aids, and hot mix asphalt technology.",
+        "",
+        "Together with co-author Nguyen Tien Hung (M.Eng. / Ph.D.), he has authored more than 20 comprehensive engineering monographs and university textbooks, including 12 international English editions harmonized with North American (ASTM, ACI, AASHTO, PCI, ANSI, AMPP) and European/International (BS EN, Eurocode, RILEM, ISO) standards.",
+        "",
+        "Every international volume is engineered for immediate plant and field implementation:",
+        "• Dual US Customary (SI) engineering units throughout all formulas, batch sheets, and specification tables.",
+        "• Rigorous mathematical derivations (ISO 80000-2) and IUPAC / cement-chemistry stoichiometry.",
+        "• Industrial 1,000-kg Master Batch formulations, QA/QC inspection checklists, and FMEA troubleshooting matrices.",
+        "• Complimentary chapter-by-chapter automated Microsoft Excel (.xlsx) calculation workbooks for verified readers.",
+        "",
+        "Official Author Catalog & Companion Excel Engineering Portal:",
+        siteUrl,
+        "",
+        "Technical Reader Support (WhatsApp): +84 943 943 552 | +84 943 943 542"
+      ].join("\n");
+
+      const backMatter = [
+        "COMPANION EXCEL (.XLSX) ENGINEERING CALCULATION SUITE & OFFICIAL AUTHOR PORTAL",
+        "Verified Amazon KDP readers of this monograph are entitled to receive the complimentary automated Microsoft Excel calculation workbooks aligned chapter-by-chapter with the formulas and batch designs in this book.",
+        "• Explore the full international engineering catalog & request your Excel suite at: " + siteUrl,
+        "• Direct Technical Desk (WhatsApp): +84 943 943 552 / +84 943 943 542"
+      ].join("\n");
+
+      document.getElementById("kdp-bio-en").value = bioEn;
+      document.getElementById("kdp-backmatter-en").value = backMatter;
+      document.getElementById("kdp-bio-char-count").textContent = bioEn.length + " / 4,000 chars (Chuẩn KDP)";
+    }
+
+    function copyTextToClipboard(text, successMsg) {
+      const done = function() {
+        showToast(successMsg);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(function() {
+          fallbackCopy(text, done);
+        });
+      } else {
+        fallbackCopy(text, done);
+      }
+    }
+
+    function fallbackCopy(text, callback) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand("copy");
+      } catch (err) {
+        // Ignore fallback error
+      }
+      document.body.removeChild(ta);
+      if (callback) callback();
+    }
+
+    function copyCleanSitesHtml() {
+      const clone = document.documentElement.cloneNode(true);
+      const adminNodes = clone.querySelectorAll("[data-author-only='true']");
+      adminNodes.forEach(function(node) {
+        node.remove();
+      });
+      const bookModal = clone.querySelector("#book-modal");
+      if (bookModal) bookModal.classList.add("hidden");
+      const toast = clone.querySelector("#app-toast");
+      if (toast) toast.classList.add("hidden");
+
+      const cleanHtml = "<!DOCTYPE html>\n" + clone.outerHTML;
+      copyTextToClipboard(
+        cleanHtml,
+        "Đã sao chép Mã HTML Sạch! Hãy dán vào Google Sites → Full page embed → Embed code."
+      );
+    }
+
+    function copyTextById(elemId, toastMsg) {
+      const el = document.getElementById(elemId);
+      if (!el) return;
+      copyTextToClipboard(el.value, toastMsg);
+    }
+
+    function copyBonusMessage() {
+      const text = document.getElementById("bonus-message-preview").value;
+      copyTextToClipboard(
+        text,
+        state.lang === "vi" ? "Đã sao chép nội dung tin nhắn nhận Bộ Excel!" : "Copied workbook request message to clipboard!"
+      );
+    }
+
+    function copyZaloPhone() {
+      copyTextToClipboard(
+        "0943943552",
+        state.lang === "vi" ? "Đã sao chép số Zalo 0943943552!" : "Copied Zalo number 0943943552!"
+      );
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById("app-toast");
+      document.getElementById("app-toast-msg").textContent = message;
+      toast.classList.remove("hidden");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function() {
+        toast.classList.add("hidden");
+      }, 3400);
+    }
+
+    function handleBackdropClick(event, modalId) {
+      if (event.target && event.target.id === modalId) {
+        document.getElementById(modalId).classList.add("hidden");
+      }
+    }
+
+    function navToSection(sectionId) {
+      const mobileMenu = document.getElementById("mobile-menu");
+      if (mobileMenu) mobileMenu.classList.add("hidden");
+      const target = document.getElementById(sectionId);
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById("mobile-menu");
+      menu.classList.toggle("hidden");
+    }
+
+    function setEditionFilter(ed) {
+      state.editionFilter = ed;
+      updateEditionTabStyles();
+      renderBooksGrid();
+    }
+
+    function updateEditionTabStyles() {
+      const tabs = ["en", "vi", "all"];
+      tabs.forEach(function(t) {
+        const btn = document.getElementById("ed-tab-" + t);
+        if (!btn) return;
+        if (state.editionFilter === t) {
+          btn.className = "px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition bg-[#142F4E] text-white shadow-sm";
+        } else {
+          btn.className = "px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-700 hover:text-slate-900";
+        }
+      });
+    }
+
+    function setCategoryFilter(catId) {
+      state.categoryFilter = catId;
+      renderCategoryPills();
+      renderBooksGrid();
+    }
+
+    function handleSearchInput(val) {
+      state.searchQuery = val || "";
+      renderBooksGrid();
+    }
+
+    function handleSortChange(val) {
+      state.sortBy = val || "featured";
+      renderBooksGrid();
+    }
+
+    function clearCatalogFilters() {
+      state.searchQuery = "";
+      state.categoryFilter = "all";
+      state.editionFilter = "all";
+      const input = document.getElementById("catalog-search");
+      if (input) input.value = "";
+      updateEditionTabStyles();
+      renderCategoryPills();
+      renderBooksGrid();
+    }
+
+    function applyTranslations() {
+      const ui = UI_STRINGS[state.lang];
+      document.documentElement.lang = state.lang;
+
+      const enBtn = document.getElementById("lang-btn-en");
+      const viBtn = document.getElementById("lang-btn-vi");
+      if (state.lang === "en") {
+        enBtn.className = "px-2.5 py-1 rounded-md text-xs font-semibold transition bg-[#142F4E] text-white shadow-sm";
+        viBtn.className = "px-2.5 py-1 rounded-md text-xs font-semibold transition text-slate-600 hover:text-slate-900";
+      } else {
+        viBtn.className = "px-2.5 py-1 rounded-md text-xs font-semibold transition bg-[#142F4E] text-white shadow-sm";
+        enBtn.className = "px-2.5 py-1 rounded-md text-xs font-semibold transition text-slate-600 hover:text-slate-900";
+      }
+
+      const textMap = {
+        "brand-subtitle": ui.brandSubtitle,
+        "nav-overview": ui.navOverview,
+        "nav-catalog": ui.navCatalog,
+        "nav-excel": ui.navExcel,
+        "nav-standards": ui.navStandards,
+        "nav-authors": ui.navAuthors,
+        "mnav-overview": ui.navOverview,
+        "mnav-catalog": ui.navCatalog,
+        "mnav-excel": ui.navExcel,
+        "mnav-standards": ui.navStandards,
+        "mnav-authors": ui.navAuthors,
+        "header-cta-excel": ui.headerCtaExcel,
+        "hero-badge": ui.heroBadge,
+        "hero-title": ui.heroTitle,
+        "hero-btn-catalog": ui.heroBtnCatalog,
+        "hero-btn-bonus": ui.heroBtnBonus,
+        "stat-en-label": ui.statEnLabel,
+        "stat-pages-label": ui.statPagesLabel,
+        "stat-total-label": ui.statTotalLabel,
+        "stat-units-label": ui.statUnitsLabel,
+        "featured-shelf-label": ui.featuredShelfLabel,
+        "hero-shelf-caption": ui.heroShelfCaption,
+        "hero-view-all-link": ui.heroViewAllLink,
+        "catalog-eyebrow": ui.catalogEyebrow,
+        "catalog-heading": ui.catalogHeading,
+        "catalog-desc": ui.catalogDesc,
+        "ed-tab-en": ui.edTabEn,
+        "ed-tab-vi": ui.edTabVi,
+        "ed-tab-all": ui.edTabAll,
+        "sort-label": ui.sortLabel,
+        "sort-opt-featured": ui.sortFeatured,
+        "sort-opt-pages": ui.sortPages,
+        "sort-opt-title": ui.sortTitle,
+        "empty-title": ui.emptyTitle,
+        "empty-desc": ui.emptyDesc,
+        "empty-reset-btn": ui.emptyResetBtn,
+        "excel-eyebrow": ui.excelEyebrow,
+        "excel-heading": ui.excelHeading,
+        "step1-title": ui.step1Title,
+        "step1-desc": ui.step1Desc,
+        "step2-title": ui.step2Title,
+        "step2-desc": ui.step2Desc,
+        "step3-title": ui.step3Title,
+        "step3-desc": ui.step3Desc,
+        "form-title": ui.formTitle,
+        "form-subtitle": ui.formSubtitle,
+        "label-book-select": ui.labelBookSelect,
+        "label-platform": ui.labelPlatform,
+        "label-order": ui.labelOrder,
+        "label-reader": ui.labelReader,
+        "label-preview": ui.labelPreview,
+        "btn-wa-primary": ui.btnWaPrimary,
+        "btn-copy-claim": ui.btnCopyClaim,
+        "response-sla": ui.responseSla,
+        "std-eyebrow": ui.stdEyebrow,
+        "std-heading": ui.stdHeading,
+        "std-desc": ui.stdDesc,
+        "p1-title": ui.p1Title,
+        "p2-title": ui.p2Title,
+        "p3-title": ui.p3Title,
+        "p4-title": ui.p4Title,
+        "authors-eyebrow": ui.authorsEyebrow,
+        "authors-heading": ui.authorsHeading,
+        "author1-role": ui.author1Role,
+        "author1-creds": ui.author1Creds,
+        "author2-role": ui.author2Role,
+        "author2-creds": ui.author2Creds
+      };
+
+      Object.keys(textMap).forEach(function(id) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = textMap[id];
+      });
+
+      document.getElementById("hero-subtitle").innerHTML = ui.heroSubtitle;
+      document.getElementById("excel-desc").innerHTML = ui.excelDesc;
+      document.getElementById("author1-bio1").innerHTML = ui.author1Bio1;
+      document.getElementById("author1-bio2").innerHTML = ui.author1Bio2;
+      document.getElementById("author2-bio1").innerHTML = ui.author2Bio1;
+      document.getElementById("author2-bio2").innerHTML = ui.author2Bio2;
+      document.getElementById("catalog-search").placeholder = ui.searchPlaceholder;
+
+      renderCategoryPills();
+      renderBooksGrid();
+      populateBonusSelect();
+      updateBonusPreview();
+    }
+
+    function setLanguage(lang) {
+      if (lang !== "en" && lang !== "vi") return;
+      state.lang = lang;
+      saveLanguage(lang);
+      applyTranslations();
+    }
+
+    function computeVerifiedMetrics() {
+      const enBooks = BOOKS.filter(function(b) { return b.edition === "en"; });
+      const enPages = enBooks.reduce(function(sum, b) { return sum + b.pages; }, 0);
+      document.getElementById("stat-en-count").textContent = String(enBooks.length);
+      document.getElementById("stat-pages-count").textContent = enPages.toLocaleString("en-US");
+      document.getElementById("stat-total-count").textContent = String(BOOKS.length);
+    }
+
+    document.addEventListener("keydown", function(e) {
+      if (e.key === "Escape") {
+        closeBookModal();
+        const tk = document.getElementById("toolkit-modal");
+        if (tk) tk.classList.add("hidden");
+      }
+    });
+
+    window.addEventListener("DOMContentLoaded", function() {
+      loadSavedLanguage();
+      computeVerifiedMetrics();
+      renderHeroFeaturedBooks();
+      applyTranslations();
+      refreshKdpSnippets();
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+    });
+  </script>
+</body>
+</html>
